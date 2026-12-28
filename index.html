@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2419">
+<title>Arman Sarwar — Specialty Coffee Barista &amp; Trainer | Doha, Qatar</title>
+<meta name="description" content="Arman Sarwar is a specialty coffee barista and trainer based in Doha, Qatar, with 5+ years of F&amp;B experience across Qatar and Saudi Arabia. Espresso extraction, milk texturing, latte art, barista training and barista courses.">
+<meta name="author" content="Arman Sarwar">
+<meta name="robots" content="index, follow">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arman Sarwar — Specialty Coffee">
+<meta property="og:title" content="Arman Sarwar — Specialty Coffee Barista &amp; Trainer">
+<meta property="og:description" content="Specialty coffee barista and trainer in Doha, Qatar. 5+ years of F&amp;B experience across Qatar and Saudi Arabia. Barista courses: Basic 7 days, Intermediate 15 days, Advanced 30 days.">
+<meta property="og:image" content="photo.jpg">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arman Sarwar — Specialty Coffee Barista &amp; Trainer">
+<meta name="twitter:description" content="Specialty coffee barista and trainer in Doha, Qatar. 5+ years of F&amp;B experience.">
+<meta name="twitter:image" content="photo.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2419'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='10' transform='rotate(35 16 16)' fill='%23d9b26f'/%3E%3Cpath d='M11 10c4 2 5.5 7 4 12' stroke='%230b2419' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --forest:#0b2419;
+  --forest-2:#123a2b;
+  --forest-3:#0f2f22;
+  --espresso:#0e0b08;
+  --crema:#c8a06a;
+  --gold:#d9b26f;
+  --champagne:#e9d9b0;
+  --ivory:#f7f2e7;
+  --muted:rgba(247,242,231,.68);
+  --muted-2:rgba(247,242,231,.48);
+  --line:rgba(217,178,111,.20);
+  --line-soft:rgba(217,178,111,.12);
+  --glass:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  --shadow:0 22px 60px rgba(0,0,0,.55);
+  --shadow-sm:0 10px 30px rgba(0,0,0,.35);
+  --r:22px;
+  --r-sm:14px;
+  --max:1120px;
+  --nav-h:66px;
+  --ease:cubic-bezier(.22,.68,.35,1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+body{
+  margin:0;
+  min-height:100%;
+  overflow-x:hidden;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ivory);
+  background:
+    radial-gradient(1100px 720px at 50% -12%, rgba(18,58,43,.80), transparent 62%),
+    radial-gradient(820px 620px at 108% 18%, rgba(217,178,111,.085), transparent 62%),
+    radial-gradient(900px 700px at -8% 72%, rgba(18,58,43,.55), transparent 66%),
+    linear-gradient(180deg,#08130e 0%,#0b110d 45%,#0a1410 100%);
+  background-color:#08130e;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.62;
+  font-size:16px;
+}
+img,video,svg{max-width:100%;display:block}
+img{height:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+::selection{background:rgba(217,178,111,.35);color:#fff}
+
+/* scrollbar */
+@supports (scrollbar-width: thin){
+  html{scrollbar-width:thin;scrollbar-color:rgba(217,178,111,.4) transparent}
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(217,178,111,.32);border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:rgba(217,178,111,.5)}
+
+/* ============================================================
+   GLOBAL ANIMATION KILL-SWITCHES
+   ============================================================ */
+body.no-anim *,
+body.no-anim *::before,
+body.no-anim *::after{
+  animation:none !important;
+  transition:none !important;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  body:not(.anim-on) *,
+  body:not(.anim-on) *::before,
+  body:not(.anim-on) *::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+.loader{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:
+    radial-gradient(700px 500px at 50% 40%, rgba(18,58,43,.9), transparent 65%),
+    #070f0b;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+
+.cup{position:relative;width:96px;height:104px;margin-bottom:26px}
+.cup-body{
+  position:absolute;left:6px;bottom:20px;width:76px;height:50px;
+  background:linear-gradient(180deg,var(--champagne) 0%,var(--crema) 55%,#a5813f 100%);
+  border-radius:8px 8px 42px 42px / 8px 8px 26px 26px;
+  box-shadow:0 12px 30px rgba(217,178,111,.25), inset 0 -6px 10px rgba(0,0,0,.22);
+}
+.cup-body::before{
+  content:"";position:absolute;left:8px;right:8px;top:6px;height:9px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#4a2f1a,#2a1a0e);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.6);
+}
+.cup-handle{
+  position:absolute;right:-8px;bottom:32px;width:26px;height:30px;
+  border:5px solid var(--crema);
+  border-radius:50%;
+  border-left-color:transparent;
+  border-bottom-color:transparent;
+  transform:rotate(-12deg);
+}
+.saucer{
+  position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+  width:104px;height:12px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(217,178,111,.55),rgba(217,178,111,.12));
+  box-shadow:0 8px 22px rgba(0,0,0,.5);
+}
+.steam{
+  position:absolute;bottom:70px;
+  width:9px;height:26px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55));
+  filter:blur(2.5px);
+  opacity:0;
+  animation:steamRise 2.6s ease-in-out infinite;
+}
+.steam.s1{left:16px;animation-delay:0s}
+.steam.s2{left:34px;animation-delay:.5s}
+.steam.s3{left:52px;animation-delay:1s}
+@keyframes steamRise{
+  0%{opacity:0;transform:translateY(8px) scaleX(.6)}
+  35%{opacity:.85}
+  100%{opacity:0;transform:translateY(-26px) scaleX(1.35)}
+}
+.loader-text{
+  font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(233,217,176,.72);
+  animation:pulseSoft 2.2s ease-in-out infinite;
+}
+@keyframes pulseSoft{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ============================================================
+   SNOW CANVAS
+   ============================================================ */
+#snow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* everything above snow */
+.site{position:relative;z-index:1}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:900;
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:0 16px;
+  background:rgba(9,20,15,.55);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid rgba(217,178,111,.10);
+  transition:background .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.nav.scrolled{
+  background:rgba(8,17,13,.88);
+  border-bottom-color:rgba(217,178,111,.22);
+  box-shadow:0 10px 34px rgba(0,0,0,.45);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  min-width:0;
+  font-weight:650;
+  letter-spacing:.02em;
+}
+.brand-mark{
+  width:34px;height:34px;flex:0 0 34px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:linear-gradient(150deg,rgba(217,178,111,.22),rgba(18,58,43,.7));
+  border:1px solid rgba(217,178,111,.38);
+  box-shadow:0 0 18px rgba(217,178,111,.18);
+}
+.brand-mark svg{width:19px;height:19px;color:var(--gold)}
+.brand-text{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text em{font-style:normal;color:var(--gold)}
+
+.nav-links{
+  position:fixed;
+  top:var(--nav-h);
+  left:12px;
+  right:12px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:10px;
+  border-radius:18px;
+  background:rgba(10,22,17,.96);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(217,178,111,.18);
+  box-shadow:0 26px 60px rgba(0,0,0,.6);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-12px) scale(.98);
+  transform-origin:top center;
+  transition:opacity .28s ease, transform .28s var(--ease), visibility .28s;
+}
+.nav-links.open{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+}
+.nav-links a{
+  position:relative;
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:.95rem;
+  font-weight:520;
+  letter-spacing:.02em;
+  color:rgba(247,242,231,.82);
+  transition:background .25s ease, color .25s ease, padding-left .25s ease;
+}
+.nav-links a:hover,
+.nav-links a:focus-visible{background:rgba(217,178,111,.10);color:var(--champagne)}
+.nav-links a.active{color:var(--gold);background:rgba(217,178,111,.12)}
+
+.nav-toggle{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  border:1px solid rgba(217,178,111,.24);
+  background:rgba(255,255,255,.04);
+  transition:border-color .25s ease, background .25s ease;
+}
+.nav-toggle:hover{border-color:rgba(217,178,111,.55);background:rgba(217,178,111,.10)}
+.nav-toggle span{
+  display:block;
+  width:20px;height:2px;
+  margin:2.5px auto;
+  border-radius:2px;
+  background:var(--champagne);
+  transition:transform .3s var(--ease), opacity .25s ease;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media (min-width:900px){
+  .nav{padding:0 28px}
+  .nav-toggle{display:none}
+  .nav-links{
+    position:static;
+    flex-direction:row;
+    align-items:center;
+    gap:4px;
+    padding:0;
+    background:none;
+    border:0;
+    box-shadow:none;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .nav-links a{padding:9px 14px;font-size:.88rem}
+  .nav-links a::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    transform:scaleX(0);transform-origin:center;
+    transition:transform .35s var(--ease);
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after{transform:scaleX(1)}
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.wrap{
+  width:100%;
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 18px;
+}
+section{
+  position:relative;
+  scroll-margin-top:calc(var(--nav-h) + 12px);
+  padding:72px 0;
+}
+@media (min-width:768px){
+  section{padding:104px 0}
+}
+
+.sec-head{
+  text-align:center;
+  max-width:680px;
+  margin:0 auto 44px;
+}
+.eyebrow{
+  display:inline-block;
+  font-size:.68rem;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding:7px 16px;
+  border-radius:999px;
+  border:1px solid rgba(217,178,111,.28);
+  background:rgba(217,178,111,.06);
+  margin-bottom:16px;
+}
+.sec-head h2{
+  font-size:clamp(1.7rem,5.6vw,2.6rem);
+  line-height:1.16;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+.grad{
+  background:linear-gradient(100deg,var(--champagne) 0%,var(--gold) 42%,#a5813f 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.sec-sub{
+  margin-top:14px;
+  color:var(--muted);
+  font-size:.96rem;
+  line-height:1.7;
+}
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+.reveal{
+  transition:opacity .75s var(--ease), transform .75s var(--ease);
+  transition-delay:var(--d,0ms);
+  will-change:opacity,transform;
+}
+.reveal.pre{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-size:.9rem;
+  font-weight:640;
+  letter-spacing:.03em;
+  white-space:nowrap;
+  overflow:hidden;
+  transition:transform .3s var(--ease), box-shadow .35s ease, background .35s ease, color .3s ease, border-color .3s ease;
+}
+.btn svg{width:17px;height:17px;flex:0 0 17px}
+.btn:active{transform:scale(.97)}
+
+.btn-gold{
+  color:#141008;
+  background:linear-gradient(135deg,var(--champagne) 0%,var(--gold) 48%,#b98f45 100%);
+  box-shadow:0 10px 30px rgba(217,178,111,.30), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-gold:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 44px rgba(217,178,111,.44), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn-gold::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .8s var(--ease);
+}
+.btn-gold:hover::after{transform:translateX(120%)}
+
+.btn-ghost{
+  color:var(--champagne);
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(217,178,111,.34);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{
+  transform:translateY(-3px);
+  background:rgba(217,178,111,.12);
+  border-color:rgba(217,178,111,.7);
+  box-shadow:0 12px 36px rgba(217,178,111,.20);
+}
+
+.btn-wa{
+  color:#052e17;
+  background:linear-gradient(135deg,#8ff0b6 0%,#25D366 55%,#12a94e 100%);
+  box-shadow:0 10px 30px rgba(37,211,102,.28), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn-wa:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 44px rgba(37,211,102,.42), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:calc(var(--nav-h) + 46px) 18px 96px;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;
+  top:-18%;
+  left:50%;
+  width:min(880px,140vw);
+  height:min(880px,140vw);
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(18,58,43,.85) 0%, rgba(18,58,43,.28) 42%, transparent 68%);
+  filter:blur(12px);
+  pointer-events:none;
+  animation:heroGlow 9s ease-in-out infinite;
+}
+@keyframes heroGlow{
+  0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}
+  50%{opacity:1;transform:translateX(-50%) scale(1.08)}
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  left:50%;bottom:0;
+  width:min(760px,120vw);
+  height:2px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(217,178,111,.55),transparent);
+  opacity:.6;
+}
+
+.hero-inner{position:relative;z-index:2;max-width:640px;width:100%}
+
+/* --- animated profile photo --- */
+.photo-drop{
+  display:inline-block;
+  margin:0 auto 26px;
+  animation:dropIn 1.75s var(--ease) both;
+}
+@keyframes dropIn{
+  0%{opacity:0;transform:translateY(-135vh) rotate(-32deg) scale(.78)}
+  52%{opacity:1;transform:translateY(0) rotate(9deg) scale(1.05)}
+  66%{transform:translateY(-20px) rotate(-6deg) scale(1.01)}
+  79%{transform:translateY(9px) rotate(3deg) scale(1)}
+  90%{transform:translateY(-5px) rotate(-1.2deg) scale(1)}
+  100%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+}
+.photo-float{
+  animation:floaty 5.6s ease-in-out 1.8s infinite;
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-11px)}
+}
+.photo-frame{
+  position:relative;
+  width:clamp(196px,54vw,320px);
+  aspect-ratio:1/1;
+  border-radius:50%;
+  padding:6px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#0b2419;
+  box-shadow:
+    0 0 0 1px rgba(217,178,111,.35),
+    0 0 44px rgba(217,178,111,.24),
+    0 0 90px rgba(18,58,43,.75),
+    0 26px 60px rgba(0,0,0,.6);
+  animation:glowPulse 4.4s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(217,178,111,.32),0 0 40px rgba(217,178,111,.20),0 0 86px rgba(18,58,43,.72),0 26px 60px rgba(0,0,0,.6)}
+  50%{box-shadow:0 0 0 1px rgba(217,178,111,.62),0 0 62px rgba(217,178,111,.40),0 0 120px rgba(18,58,43,.95),0 26px 60px rgba(0,0,0,.6)}
+}
+.photo-frame::before{
+  content:"";
+  position:absolute;
+  top:50%;left:50%;
+  width:210%;height:210%;
+  transform:translate(-50%,-50%);
+  background:conic-gradient(from 0deg,
+    var(--gold) 0deg,
+    var(--forest-2) 78deg,
+    var(--champagne) 156deg,
+    #0b2419 232deg,
+    var(--gold) 300deg,
+    var(--gold) 360deg);
+  animation:spinRing 9s linear infinite;
+  z-index:0;
+}
+@keyframes spinRing{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.photo-frame img{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  object-position:center 22%;
+  border-radius:50%;
+  background:linear-gradient(160deg,#123a2b,#0b2419);
+  display:block;
+}
+
+.hero h1{
+  font-size:clamp(2.05rem,8.4vw,3.4rem);
+  line-height:1.08;
+  font-weight:750;
+  letter-spacing:-.03em;
+  background:linear-gradient(100deg,#ffffff 0%,var(--champagne) 40%,var(--gold) 72%,#b98f45 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-title{
+  margin-top:12px;
+  font-size:clamp(.95rem,3.6vw,1.16rem);
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--champagne);
+}
+.hero-meta{
+  margin-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+  justify-content:center;
+  font-size:.8rem;
+  letter-spacing:.06em;
+  color:var(--muted);
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid rgba(217,178,111,.20);
+  background:rgba(255,255,255,.03);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.hero-meta .dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 10px var(--gold);
+  flex:0 0 5px;
+}
+.hero-intro{
+  margin:20px auto 0;
+  max-width:520px;
+  font-size:.95rem;
+  line-height:1.75;
+  color:var(--muted);
+}
+.hero-cta{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+
+.scroll-ind{
+  position:absolute;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  font-size:.6rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:rgba(233,217,176,.6);
+  animation:bob 2.4s ease-in-out infinite;
+}
+.scroll-ind .mouse{
+  width:24px;height:38px;
+  border-radius:14px;
+  border:1.6px solid rgba(217,178,111,.45);
+  position:relative;
+}
+.scroll-ind .mouse::after{
+  content:"";
+  position:absolute;
+  top:7px;left:50%;
+  width:3px;height:7px;
+  transform:translateX(-50%);
+  border-radius:3px;
+  background:var(--gold);
+  animation:wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel{
+  0%{opacity:0;transform:translate(-50%,0)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,13px)}
+}
+@keyframes bob{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-7px)}
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+@media (min-width:560px){
+  .skills-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+@media (min-width:940px){
+  .skills-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+}
+
+.skill-card{
+  position:relative;
+  padding:24px 22px;
+  border-radius:var(--r);
+  background:var(--glass);
+  border:1px solid var(--line-soft);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  transition:transform .42s var(--ease), border-color .42s ease, box-shadow .42s ease, background .42s ease;
+}
+.skill-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(217,178,111,.65),transparent);
+  opacity:0;
+  transition:opacity .4s ease;
+}
+.skill-card::after{
+  content:"";
+  position:absolute;
+  top:-60%;right:-40%;
+  width:220px;height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(217,178,111,.16),transparent 68%);
+  opacity:0;
+  transition:opacity .45s ease;
+  pointer-events:none;
+}
+.skill-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(217,178,111,.42);
+  box-shadow:0 26px 60px rgba(0,0,0,.55), 0 0 42px rgba(217,178,111,.13);
+  background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+}
+.skill-card:hover::before,
+.skill-card:hover::after{opacity:1}
+
+.skill-icon{
+  width:50px;height:50px;
+  display:grid;place-items:center;
+  border-radius:15px;
+  margin-bottom:16px;
+  background:linear-gradient(150deg,rgba(217,178,111,.20),rgba(18,58,43,.75));
+  border:1px solid rgba(217,178,111,.30);
+  color:var(--gold);
+  box-shadow:0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .45s var(--ease), box-shadow .45s ease, color .35s ease;
+}
+.skill-icon svg{width:25px;height:25px}
+.skill-card:hover .skill-icon{
+  transform:translateY(-3px) rotate(-5deg) scale(1.06);
+  box-shadow:0 12px 30px rgba(217,178,111,.28), inset 0 1px 0 rgba(255,255,255,.14);
+  color:var(--champagne);
+}
+.skill-card h3{
+  font-size:1.02rem;
+  font-weight:650;
+  letter-spacing:-.01em;
+  color:var(--ivory);
+  margin-bottom:6px;
+}
+.skill-card p{
+  font-size:.86rem;
+  line-height:1.65;
+  color:var(--muted-2);
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{
+  position:relative;
+  max-width:820px;
+  margin:0 auto;
+  padding-left:34px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:9px;
+  top:8px;
+  bottom:8px;
+  width:2px;
+  border-radius:2px;
+  background:linear-gradient(180deg,rgba(217,178,111,0),var(--gold) 12%,var(--gold) 78%,rgba(217,178,111,.08));
+  opacity:.55;
+}
+.timeline::after{
+  content:"";
+  position:absolute;
+  left:9px;
+  top:8px;
+  width:2px;
+  height:22%;
+  border-radius:2px;
+  background:linear-gradient(180deg,transparent,var(--champagne),transparent);
+  box-shadow:0 0 16px rgba(217,178,111,.9);
+  animation:travel 5.5s ease-in-out infinite;
+}
+@keyframes travel{
+  0%{transform:translateY(0);opacity:0}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{transform:translateY(340%);opacity:0}
+}
+.t-item{
+  position:relative;
+  margin-bottom:16px;
+  padding:22px 20px;
+  border-radius:18px;
+  background:var(--glass);
+  border:1px solid var(--line-soft);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:var(--shadow-sm);
+  transition:transform .4s var(--ease), border-color .4s ease, box-shadow .4s ease;
+}
+.t-item:last-child{margin-bottom:0}
+.t-item::before{
+  content:"";
+  position:absolute;
+  left:-32px;
+  top:26px;
+  width:14px;height:14px;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,#fff,var(--gold) 58%,#8a6a2f);
+  box-shadow:0 0 0 4px rgba(217,178,111,.13), 0 0 18px rgba(217,178,111,.65);
+  transition:transform .4s var(--ease), box-shadow .4s ease;
+}
+.t-item:hover{
+  transform:translateX(5px);
+  border-color:rgba(217,178,111,.40);
+  box-shadow:0 22px 52px rgba(0,0,0,.5), 0 0 34px rgba(217,178,111,.11);
+}
+.t-item:hover::before{
+  transform:scale(1.24);
+  box-shadow:0 0 0 5px rgba(217,178,111,.18), 0 0 26px rgba(217,178,111,.95);
+}
+.t-date{
+  display:inline-block;
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid rgba(217,178,111,.26);
+  background:rgba(217,178,111,.07);
+  margin-bottom:11px;
+}
+.t-role{
+  font-size:1.04rem;
+  font-weight:660;
+  color:var(--ivory);
+  letter-spacing:-.01em;
+}
+.t-place{
+  margin-top:4px;
+  font-size:.88rem;
+  color:var(--muted);
+  letter-spacing:.01em;
+}
+
+/* ============================================================
+   VIDEOS
+   ============================================================ */
+.video-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+@media (min-width:840px){
+  .video-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+}
+.video-card{
+  position:relative;
+  border-radius:var(--r);
+  overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  border:1px solid var(--line-soft);
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  transition:transform .45s var(--ease), border-color .45s ease, box-shadow .45s ease;
+}
+.video-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(217,178,111,.42);
+  box-shadow:0 30px 70px rgba(0,0,0,.62), 0 0 44px rgba(217,178,111,.12);
+}
+.video-shell{
+  position:relative;
+  aspect-ratio:16/9;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(18,58,43,.9), rgba(8,14,11,.98) 70%),
+    #060b08;
+  overflow:hidden;
+}
+.video-shell::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent 40%,rgba(217,178,111,.07) 50%,transparent 60%);
+  pointer-events:none;
+  z-index:1;
+}
+.video-shell video{
+  position:relative;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  background:#060b08;
+}
+.video-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 18px;
+  border-top:1px solid rgba(217,178,111,.10);
+}
+.video-badge{
+  width:38px;height:38px;
+  flex:0 0 38px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:linear-gradient(150deg,rgba(217,178,111,.22),rgba(18,58,43,.8));
+  border:1px solid rgba(217,178,111,.30);
+  color:var(--gold);
+}
+.video-badge svg{width:17px;height:17px}
+.video-meta h3{
+  font-size:.94rem;
+  font-weight:640;
+  letter-spacing:-.005em;
+}
+.video-meta p{
+  font-size:.76rem;
+  color:var(--muted-2);
+  letter-spacing:.05em;
+}
+
+/* ============================================================
+   COURSES
+   ============================================================ */
+.courses-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+@media (min-width:700px){
+  .courses-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1000px){
+  .courses-grid{grid-template-columns:repeat(3,1fr)}
+}
+.course-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:28px 24px 24px;
+  border-radius:var(--r);
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.018));
+  border:1px solid var(--line-soft);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  transition:transform .45s var(--ease), border-color .45s ease, box-shadow .45s ease;
+}
+.course-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.55;
+  transition:opacity .4s ease;
+}
+.course-card::after{
+  content:"";
+  position:absolute;
+  bottom:-70px;left:-40px;
+  width:230px;height:230px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(18,58,43,.85),transparent 68%);
+  opacity:.7;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
+.course-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(217,178,111,.46);
+  box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 48px rgba(217,178,111,.14);
+}
+.course-card:hover::before{opacity:1}
+.course-card:hover::after{opacity:1}
+
+.course-level{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.64rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+.course-level i{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 10px var(--gold);
+  font-style:normal;
+}
+.course-card h3{
+  position:relative;
+  z-index:1;
+  font-size:1.16rem;
+  font-weight:680;
+  line-height:1.3;
+  letter-spacing:-.015em;
+  margin-bottom:14px;
+}
+.course-duration{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  align-self:flex-start;
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--champagne);
+  background:rgba(217,178,111,.09);
+  border:1px solid rgba(217,178,111,.24);
+  margin-bottom:24px;
+}
+.course-duration svg{width:15px;height:15px;color:var(--gold)}
+.course-card .btn{
+  position:relative;
+  z-index:1;
+  width:100%;
+  margin-top:auto;
+  padding:13px 20px;
+  font-size:.85rem;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-card{
+  position:relative;
+  max-width:760px;
+  margin:0 auto;
+  padding:34px 22px;
+  text-align:center;
+  border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(217,178,111,.22);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow), 0 0 70px rgba(217,178,111,.07);
+  overflow:hidden;
+}
+@media (min-width:640px){
+  .contact-card{padding:46px 40px}
+}
+.contact-card::before{
+  content:"";
+  position:absolute;
+  top:-120px;left:50%;
+  width:420px;height:420px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(217,178,111,.16),transparent 66%);
+  pointer-events:none;
+}
+.contact-card h2{
+  position:relative;
+  font-size:clamp(1.55rem,5.2vw,2.15rem);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.2;
+}
+.contact-card .sec-sub{position:relative;margin-bottom:28px}
+
+.contact-actions{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+.contact-actions .btn{flex:1 1 auto;min-width:170px;max-width:100%}
+
+.contact-info{
+  position:relative;
+  margin-top:26px;
+  padding-top:24px;
+  border-top:1px solid rgba(217,178,111,.14);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 26px;
+  justify-content:center;
+  font-size:.84rem;
+  color:var(--muted);
+}
+.contact-info span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.contact-info svg{width:15px;height:15px;color:var(--gold);flex:0 0 15px}
+
+/* ============================================================
+   FLOATING WHATSAPP
+   ============================================================ */
+.fab-wa{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:950;
+  width:58px;height:58px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:linear-gradient(140deg,#4ce38a,#25D366 45%,#0f9d47);
+  box-shadow:0 12px 34px rgba(37,211,102,.42), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .35s var(--ease), box-shadow .35s ease;
+}
+.fab-wa svg{width:29px;height:29px;color:#ffffff}
+.fab-wa:hover{
+  transform:scale(1.08) translateY(-2px);
+  box-shadow:0 18px 46px rgba(37,211,102,.58), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.fab-wa::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:2px solid rgba(37,211,102,.55);
+  animation:fabPulse 2.6s ease-out infinite;
+  pointer-events:none;
+}
+@keyframes fabPulse{
+  0%{transform:scale(1);opacity:.75}
+  70%{transform:scale(1.55);opacity:0}
+  100%{transform:scale(1.55);opacity:0}
+}
+
+/* ============================================================
+   ANIMATION TOGGLE
+   ============================================================ */
+.anim-toggle{
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  z-index:950;
+  width:52px;height:52px;
+  display:grid;place-items:center;
+  gap:0;
+  border-radius:50%;
+  background:rgba(10,22,17,.72);
+  border:1px solid rgba(217,178,111,.36);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  color:var(--gold);
+  transition:transform .3s var(--ease), border-color .3s ease, background .3s ease, color .3s ease, opacity .3s ease;
+}
+.anim-toggle:hover{
+  transform:translateY(-2px) scale(1.05);
+  border-color:rgba(217,178,111,.7);
+  background:rgba(217,178,111,.12);
+}
+.anim-toggle svg{width:23px;height:23px}
+.anim-toggle.off{color:rgba(247,242,231,.35);border-color:rgba(247,242,231,.16)}
+.anim-toggle.off::after{
+  content:"";
+  position:absolute;
+  width:28px;height:2px;
+  border-radius:2px;
+  background:rgba(247,242,231,.55);
+  transform:rotate(-45deg);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:86px;
+  transform:translate(-50%,16px);
+  z-index:980;
+  padding:12px 22px;
+  border-radius:999px;
+  font-size:.84rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:#141008;
+  background:linear-gradient(135deg,var(--champagne),var(--gold));
+  box-shadow:0 16px 44px rgba(0,0,0,.5), 0 0 30px rgba(217,178,111,.35);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .3s ease, transform .35s var(--ease), visibility .3s;
+  max-width:calc(100vw - 40px);
+  text-align:center;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  position:relative;
+  padding:44px 18px 96px;
+  text-align:center;
+  border-top:1px solid rgba(217,178,111,.10);
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.28));
+}
+.footer-name{
+  font-size:1.02rem;
+  font-weight:660;
+  letter-spacing:.02em;
+  color:var(--champagne);
+}
+.footer-role{
+  margin-top:6px;
+  font-size:.78rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted-2);
+}
+.footer-line{
+  width:60px;height:1px;margin:20px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.footer-copy{
+  font-size:.74rem;
+  color:rgba(247,242,231,.38);
+  letter-spacing:.04em;
+}
+
+/* ============================================================
+   SMALL SCREEN TWEAKS
+   ============================================================ */
+@media (max-width:400px){
+  .hero-cta .btn{width:100%}
+  .contact-actions .btn{min-width:100%}
+  .anim-toggle{width:46px;height:46px}
+  .fab-wa{width:52px;height:52px}
+  .fab-wa svg{width:26px;height:26px}
+}
+
+@media (min-width:1024px){
+  .hero{padding-top:calc(var(--nav-h) + 70px)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
+  <div class="cup" aria-hidden="true">
+    <span class="steam s1"></span>
+    <span class="steam s2"></span>
+    <span class="steam s3"></span>
+    <div class="cup-body"></div>
+    <div class="cup-handle"></div>
+    <div class="saucer"></div>
+  </div>
+  <p class="loader-text">Brewing</p>
+</div>
+
+<!-- ===================== SNOW CANVAS ===================== -->
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ===================== SITE ===================== -->
+<div class="site">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="Arman Sarwar — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)"/>
+          <path d="M8.6 7.6c3 1.6 4 5.6 3 9.2"/>
+        </svg>
+      </span>
+      <span class="brand-text">Arman <em>Sarwar</em></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#videos" class="nav-link">Videos</a>
+      <a href="#courses" class="nav-link">Courses</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+
+        <div class="photo-drop">
+          <div class="photo-float">
+            <div class="photo-frame">
+              <img src="photo.jpg"
+                   alt="Portrait of Arman Sarwar, specialty coffee barista and trainer based in Doha, Qatar"
+                   width="320" height="320" decoding="async" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+
+        <h1>Arman Sarwar</h1>
+        <p class="hero-title">Specialty Coffee Barista &amp; Trainer</p>
+
+        <p class="hero-meta">
+          <span class="dot" aria-hidden="true"></span>
+          Doha, Qatar
+          <span class="dot" aria-hidden="true"></span>
+          5+ Years in F&amp;B
+        </p>
+
+        <p class="hero-intro">
+          Crafting espresso with precision, pouring latte art with care, and training
+          baristas to work to consistent professional standards — with 5+ years of
+          hands-on F&amp;B experience across Qatar and Saudi Arabia.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/>
+            </svg>
+            Contact Me
+          </a>
+          <a class="btn btn-ghost" href="#skills">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v14"/><path d="M6 12l6 6 6-6"/>
+            </svg>
+            Explore Portfolio
+          </a>
+        </div>
+      </div>
+
+      <a class="scroll-ind" href="#skills" aria-label="Scroll down to skills section">
+        <span class="mouse" aria-hidden="true"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Skills</span>
+          <h2>Craft &amp; <span class="grad">Capability</span></h2>
+          <p class="sec-sub">
+            Day-to-day barista craft, training ability and operational standards
+            developed over 5+ years in specialty coffee.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <article class="skill-card reveal" style="--d:0ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/>
+                <path d="M16 9h1.6a2.6 2.6 0 0 1 0 5.2H16"/>
+                <path d="M8.5 3v2M12 2.2v2.8"/>
+                <path d="M7 20.5h6"/>
+              </svg>
+            </div>
+            <h3>Espresso Extraction</h3>
+            <p>Dialling in shots and pulling espresso with consistent, controlled extraction.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:60ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 16a8 8 0 1 1 16 0"/>
+                <path d="M12 16l4.2-4.6"/>
+                <circle cx="12" cy="16" r="1.4"/>
+                <path d="M4 20h16"/>
+              </svg>
+            </div>
+            <h3>Espresso Calibration</h3>
+            <p>Adjusting grind, dose and yield to keep the bar consistent through the day.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:120ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 3h9l-1.4 7.2H8.4L7 3Z"/>
+                <path d="M8.4 10.2V18a2 2 0 0 0 2 2h3.2a2 2 0 0 0 2-2v-7.8"/>
+                <path d="M16 5.6h2.6"/>
+              </svg>
+            </div>
+            <h3>Milk Texturing</h3>
+            <p>Steaming and stretching milk for silky microfoam and the right temperature.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:0ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20.4s-7.2-4.4-7.2-9.3A4.1 4.1 0 0 1 12 8.4a4.1 4.1 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3Z"/>
+              </svg>
+            </div>
+            <h3>Latte Art</h3>
+            <p>Pouring clean, balanced patterns with steady hand control and good contrast.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:60ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)"/>
+                <path d="M8.7 7.7c3 1.6 4 5.6 3 9.1"/>
+              </svg>
+            </div>
+            <h3>Specialty Coffee</h3>
+            <p>Working with specialty beans, origins and profiles with attention to detail.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:120ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.4"/>
+                <path d="M5 20.2a7.2 7.2 0 0 1 14 0"/>
+              </svg>
+            </div>
+            <h3>Barista Training</h3>
+            <p>Guiding new baristas through machine work, workflow and service standards.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:0ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="4" width="14" height="17" rx="2.2"/>
+                <path d="M9 4h6v3.2H9z"/>
+                <path d="M8.6 11.4h6.8M8.6 15.2h6.8"/>
+              </svg>
+            </div>
+            <h3>Standard Operating Procedures (SOPs)</h3>
+            <p>Following and reinforcing clear, repeatable operating standards behind the bar.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:60ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.2l7 3v5.9c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6.2l7-3Z"/>
+                <path d="M9 12.2l2.1 2.1 4.1-4.2"/>
+              </svg>
+            </div>
+            <h3>Food Hygiene</h3>
+            <p>Maintaining clean, safe and hygienic working practice at all times.</p>
+          </article>
+
+          <article class="skill-card reveal" style="--d:120ms">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2.2"/>
+                <circle cx="9" cy="12" r="2.3"/>
+                <path d="M14.2 10h4M14.2 14h4"/>
+              </svg>
+            </div>
+            <h3>Food Handler's Certificate</h3>
+            <p>Certified food handling in line with food safety requirements.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Experience</span>
+          <h2>Professional <span class="grad">Journey</span></h2>
+          <p class="sec-sub">
+            Five years of coffee and F&amp;B work across Qatar and Saudi Arabia.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <article class="t-item reveal" style="--d:0ms">
+            <span class="t-date">September 2026 – Present</span>
+            <h3 class="t-role">Barista</h3>
+            <p class="t-place">Blackout Specialty Coffee</p>
+          </article>
+
+          <article class="t-item reveal" style="--d:70ms">
+            <span class="t-date">2026</span>
+            <h3 class="t-role">Barista &amp; Training Coordinator</h3>
+            <p class="t-place">Cup and Go Coffee</p>
+          </article>
+
+          <article class="t-item reveal" style="--d:140ms">
+            <span class="t-date">2025 – 2026</span>
+            <h3 class="t-role">AT Cafe</h3>
+            <p class="t-place">Qatar</p>
+          </article>
+
+          <article class="t-item reveal" style="--d:210ms">
+            <span class="t-date">2022 – 2025</span>
+            <h3 class="t-role">Mizan Store</h3>
+            <p class="t-place">Qatar</p>
+          </article>
+
+          <article class="t-item reveal" style="--d:280ms">
+            <span class="t-date">2018 – 2022</span>
+            <h3 class="t-role">Barista &amp; Cashier</h3>
+            <p class="t-place">Kooz Alqahwah, Saudi Arabia</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO PORTFOLIO ============ -->
+    <section id="videos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Portfolio</span>
+          <h2>Coffee in <span class="grad">Motion</span></h2>
+          <p class="sec-sub">
+            A look behind the bar — espresso work, milk texturing and latte art.
+          </p>
+        </div>
+
+        <div class="video-grid">
+
+          <article class="video-card reveal" style="--d:0ms">
+            <div class="video-shell">
+              <video controls preload="none" playsinline
+                     aria-label="Barista portfolio video 1">
+                <source src="video1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="video-meta">
+              <span class="video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.2v13.6l11-6.8-11-6.8Z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Barista Portfolio — Clip 01</h3>
+                <p>Espresso &amp; milk work</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card reveal" style="--d:110ms">
+            <div class="video-shell">
+              <video controls preload="none" playsinline
+                     aria-label="Barista portfolio video 2">
+                <source src="video2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="video-meta">
+              <span class="video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.2v13.6l11-6.8-11-6.8Z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Barista Portfolio — Clip 02</h3>
+                <p>Latte art &amp; service</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COURSES ============ -->
+    <section id="courses">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Training</span>
+          <h2>Barista Course by <span class="grad">Barista Arman</span></h2>
+          <p class="sec-sub">
+            Three course levels designed around your starting point and how much
+            time you want to spend at the machine.
+          </p>
+        </div>
+
+        <div class="courses-grid">
+
+          <article class="course-card reveal" style="--d:0ms">
+            <span class="course-level"><i aria-hidden="true"></i>Level 01</span>
+            <h3>Basic Barista Course</h3>
+            <span class="course-duration">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/>
+              </svg>
+              Duration: 7 Days
+            </span>
+            <a class="btn btn-wa"
+               href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20enquire%20about%20the%20Basic%20Barista%20Course%20%287%20Days%29."
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Enquire about the Basic Barista Course on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
+              </svg>
+              Enquire on WhatsApp
+            </a>
+          </article>
+
+          <article class="course-card reveal" style="--d:110ms">
+            <span class="course-level"><i aria-hidden="true"></i>Level 02</span>
+            <h3>Intermediate Barista Course</h3>
+            <span class="course-duration">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/>
+              </svg>
+              Duration: 15 Days
+            </span>
+            <a class="btn btn-wa"
+               href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20enquire%20about%20the%20Intermediate%20Barista%20Course%20%2815%20Days%29."
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Enquire about the Intermediate Barista Course on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
+              </svg>
+              Enquire on WhatsApp
+            </a>
+          </article>
+
+          <article class="course-card reveal" style="--d:220ms">
+            <span class="course-level"><i aria-hidden="true"></i>Level 03</span>
+            <h3>Advanced Barista Course</h3>
+            <span class="course-duration">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/>
+              </svg>
+              Duration: 30 Days
+            </span>
+            <a class="btn btn-wa"
+               href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20enquire%20about%20the%20Advanced%20Barista%20Course%20%2830%20Days%29."
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Enquire about the Advanced Barista Course on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
+              </svg>
+              Enquire on WhatsApp
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's Talk <span class="grad">Coffee</span></h2>
+          <p class="sec-sub">
+            Available in Doha, Qatar — for barista work, training and course enquiries.
+          </p>
+
+          <div class="contact-actions">
+            <a class="btn btn-wa"
+               href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20get%20in%20touch%20about%20your%20specialty%20coffee%20and%20training%20services."
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Chat with Arman Sarwar on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
+              </svg>
+              WhatsApp
+            </a>
+
+            <a class="btn btn-gold"
+               href="mailto:armansarwar2024@gmail.com?subject=Enquiry%20from%20your%20portfolio"
+               aria-label="Send an email to Arman Sarwar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.2"/>
+                <path d="M3.6 7.2L12 13l8.4-5.8"/>
+              </svg>
+              Email Me
+            </a>
+
+            <button class="btn btn-ghost" id="copyEmail" type="button"
+                    aria-label="Copy email address to clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M15 5.5A2 2 0 0 0 13 4H6a2 2 0 0 0-2 2v7a2 2 0 0 0 1.5 1.94"/>
+              </svg>
+              Copy Email
+            </button>
+          </div>
+
+          <div class="contact-info">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6.6-6-6.6-11A6.6 6.6 0 0 1 18.6 10c0 5-6.6 11-6.6 11Z"/>
+                <circle cx="12" cy="10" r="2.4"/>
+              </svg>
+              Doha, Qatar
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.2"/>
+                <path d="M3.6 7.2L12 13l8.4-5.8"/>
+              </svg>
+              armansarwar2024@gmail.com
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/>
+              </svg>
+              +974 7404 4370
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p class="footer-name">Arman Sarwar</p>
+    <p class="footer-role">Specialty Coffee Barista &amp; Trainer</p>
+    <div class="footer-line" aria-hidden="true"></div>
+    <p class="footer-copy">© <span id="year">2026</span> Arman Sarwar · Doha, Qatar</p>
+  </footer>
+
+</div>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a class="fab-wa"
+   href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20get%20in%20touch%20about%20your%20specialty%20coffee%20and%20training%20services."
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Chat with Arman Sarwar on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
+  </svg>
+</a>
+
+<!-- ============ ANIMATION TOGGLE ============ -->
+<button class="anim-toggle" id="animToggle" type="button"
+        aria-pressed="true" aria-label="Turn background animations on or off">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2.6v19.8"/>
+    <path d="M3.6 7.3l16.8 9.4"/>
+    <path d="M20.4 7.3L3.6 16.7"/>
+    <path d="M12 6.2l1.7-1.7M12 6.2L10.3 4.5"/>
+    <path d="M12 17.8l1.7 1.7M12 17.8l-1.7 1.7"/>
+    <path d="M7.6 9.4L5.3 9M7.6 9.4L7.2 7.1"/>
+    <path d="M16.4 14.6l2.3.4M16.4 14.6l.4 2.3"/>
+    <path d="M16.4 9.4l2.3-.4M16.4 9.4l.4-2.3"/>
+    <path d="M7.6 14.6l-2.3.4M7.6 14.6l-.4 2.3"/>
+  </svg>
+</button>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     0. HELPERS
+     --------------------------------------------------------- */
+  var doc = document;
+  var body = doc.body;
+  var prefersReduced = false;
+  try {
+    prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) { prefersReduced = false; }
+
+  /* ---------------------------------------------------------
+     1. LOADING SCREEN
+     --------------------------------------------------------- */
+  var loader = doc.getElementById('loader');
+  var loaderHidden = false;
+
+  function hideLoader() {
+    if (loaderHidden || !loader) return;
+    loaderHidden = true;
+    loader.classList.add('hide');
+    setTimeout(function () {
+      if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 800);
+  }
+
+  // Minimum display time so the cup animation is seen
+  var loadStart = Date.now();
+  function tryHide() {
+    var elapsed = Date.now() - loadStart;
+    var wait = Math.max(0, 900 - elapsed);
+    setTimeout(hideLoader, wait);
+  }
+
+  if (doc.readyState === 'complete') {
+    tryHide();
+  } else {
+    window.addEventListener('load', tryHide);
+    // Safety net: never trap the user behind the loader
+    setTimeout(hideLoader, 4200);
+  }
+
+  /* ---------------------------------------------------------
+     2. FOOTER YEAR
+     --------------------------------------------------------- */
+  var yearEl = doc.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------------------------------------------------------
+     3. NAVIGATION
+     --------------------------------------------------------- */
+  var nav = doc.getElementById('nav');
+  var navToggle = doc.getElementById('navToggle');
+  var navLinks = doc.getElementById('navLinks');
+  var navLinkEls = Array.prototype.slice.call(doc.querySelectorAll('.nav-link'));
+
+  function closeMenu() {
+    if (!navLinks) return;
+    navLinks.classList.remove('open');
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function () {
+      var isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+  }
+
+  navLinkEls.forEach(function (link) {
+    link.addEventListener('click', function () {
+      closeMenu();
+    });
+  });
+
+  // Close menu when clicking outside
+  doc.addEventListener('click', function (ev) {
+    if (!navLinks || !navLinks.classList.contains('open')) return;
+    if (navLinks.contains(ev.target) || (navToggle && navToggle.contains(ev.target))) return;
+    closeMenu();
+  });
+
+  // Close on Escape
+  doc.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') closeMenu();
+  });
+
+  // Close menu when resizing to desktop
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (window.innerWidth >= 900) closeMenu();
+    }, 150);
+  });
+
+  // Nav background on scroll (rAF throttled)
+  var navScrollTicking = false;
+  function onNavScroll() {
+    if (navScrollTicking) return;
+    navScrollTicking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+      if (nav) nav.classList.toggle('scrolled', y > 24);
+      navScrollTicking = false;
+    });
+  }
+  window.addEventListener('scroll', onNavScroll, { passive: true });
+  onNavScroll();
+
+  /* ---------------------------------------------------------
+     4. ACTIVE NAV LINK
+     --------------------------------------------------------- */
+  var sections = ['home', 'skills', 'experience', 'videos', 'courses', 'contact']
+    .map(function (id) { return doc.getElementById(id); })
+    .filter(Boolean);
+
+  function setActiveLink(id) {
+    navLinkEls.forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      link.classList.toggle('active', href === '#' + id);
+    });
+  }
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      var best = null;
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
+        }
+      });
+      if (best && best.target && best.target.id) setActiveLink(best.target.id);
+    }, {
+      rootMargin: '-45% 0px -50% 0px',
+      threshold: [0, 0.15, 0.4, 0.75]
+    });
+    sections.forEach(function (s) { navObserver.observe(s); });
+  }
+
+  /* ---------------------------------------------------------
+     5. SCROLL REVEAL
+     --------------------------------------------------------- */
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+
+  if ('IntersectionObserver' in window && revealEls.length) {
+    revealEls.forEach(function (el) { el.classList.add('pre'); });
+
+    var revealObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------------------------------------------------------
+     6. COPY EMAIL
+     --------------------------------------------------------- */
+  var toast = doc.getElementById('toast');
+  var toastTimer = null;
+  var EMAIL = 'armansarwar2024@gmail.com';
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2400);
+  }
+
+  var copyBtn = doc.getElementById('copyEmail');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      function fallbackCopy() {
+        try {
+          var ta = doc.createElement('textarea');
+          ta.value = EMAIL;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          doc.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = doc.execCommand('copy');
+          doc.body.removeChild(ta);
+          showToast(ok ? 'Email copied to clipboard' : 'Email: ' + EMAIL);
+        } catch (err) {
+          showToast('Email: ' + EMAIL);
+        }
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(EMAIL).then(function () {
+          showToast('Email copied to clipboard');
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     7. SNOWFALL + COFFEE BEAN PARTICLES
+     --------------------------------------------------------- */
+  var snowCanvas = doc.getElementById('snow');
+  var snowCtx = null;
+  var snowW = 0, snowH = 0, snowDpr = 1;
+  var flakes = [];
+  var beans = [];
+  var snowRaf = null;
+  var snowRunning = false;
+  var snowLastTime = 0;
+  var snowTime = 0;
+  var TAU = Math.PI * 2;
+
+  if (snowCanvas && snowCanvas.getContext) {
+    snowCtx = snowCanvas.getContext('2d', { alpha: true });
+  }
+
+  function isSmallScreen() {
+    return window.innerWidth < 640;
+  }
+
+  function makeFlake(randomY) {
+    var size = Math.random() * 2.6 + 0.7;
+    return {
+      x: Math.random() * snowW,
+      y: randomY ? Math.random() * snowH : -12 - Math.random() * 40,
+      r: size,
+      vy: 0.30 + size * 0.24 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.35,
+      phase: Math.random() * TAU,
+      swayAmp: 0.35 + Math.random() * 1.15,
+      swaySpeed: 0.5 + Math.random() * 0.9,
+      opacity: 0.22 + Math.random() * 0.55
+    };
+  }
+
+  function makeBean(randomY) {
+    return {
+      x: Math.random() * snowW,
+      y: randomY ? Math.random() * snowH : snowH + Math.random() * 60,
+      rx: 3.2 + Math.random() * 2.6,
+      ry: 5.0 + Math.random() * 3.6,
+      vy: -(0.10 + Math.random() * 0.20),
+      vx: (Math.random() - 0.5) * 0.20,
+      rot: Math.random() * TAU,
+      rotSpeed: (Math.random() - 0.5) * 0.006,
+      phase: Math.random() * TAU,
+      opacity: 0.10 + Math.random() * 0.16
+    };
+  }
+
+  function buildParticles() {
+    if (!snowCtx) return;
+
+    var density = isSmallScreen() ? 22 : 15;
+    var count = Math.round(snowW / density);
+    count = Math.max(26, Math.min(isSmallScreen() ? 46 : 86, count));
+
+    flakes = [];
+    for (var i = 0; i < count; i++) flakes.push(makeFlake(true));
+
+    beans = [];
+    var beanCount = isSmallScreen() ? 4 : 8;
+    for (var j = 0; j < beanCount; j++) beans.push(makeBean(true));
+  }
+
+  function resizeSnow() {
+    if (!snowCanvas || !snowCtx) return;
+
+    snowDpr = Math.min(window.devicePixelRatio || 1, 2);
+    snowW = window.innerWidth;
+    snowH = window.innerHeight;
+
+    snowCanvas.width = Math.floor(snowW * snowDpr);
+    snowCanvas.height = Math.floor(snowH * snowDpr);
+    snowCanvas.style.width = snowW + 'px';
+    snowCanvas.style.height = snowH + 'px';
+
+    snowCtx.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
+    buildParticles();
+  }
+
+  function drawFrame(delta) {
+    if (!snowCtx) return;
+
+    var dt = Math.min(2.2, delta / 16.6667);
+    if (dt <= 0) dt = 1;
+    snowTime += delta;
+
+    snowCtx.clearRect(0, 0, snowW, snowH);
+
+    // Gentle wind that breathes over time
+    var wind = Math.sin(snowTime * 0.00035) * 0.62 + Math.sin(snowTime * 0.0011) * 0.28;
+
+    var i, f, b;
+
+    /* ---- coffee beans (behind snow) ---- */
+    for (i = 0; i < beans.length; i++) {
+      b = beans[i];
+      b.y += b.vy * dt;
+      b.x += (b.vx + wind * 0.35 + Math.sin(snowTime * 0.0006 + b.phase) * 0.22) * dt;
+      b.rot += b.rotSpeed * dt;
+
+      if (b.y < -40) {
+        b.y = snowH + 30;
+        b.x = Math.random() * snowW;
+      }
+      if (b.x < -40) b.x = snowW + 30;
+      if (b.x > snowW + 40) b.x = -30;
+
+      snowCtx.save();
+      snowCtx.translate(b.x, b.y);
+      snowCtx.rotate(b.rot);
+      snowCtx.globalAlpha = b.opacity;
+
+      snowCtx.beginPath();
+      snowCtx.ellipse(0, 0, b.rx, b.ry, 0, 0, TAU);
+      snowCtx.fillStyle = '#7a5433';
+      snowCtx.fill();
+
+      snowCtx.beginPath();
+      snowCtx.ellipse(0, 0, b.rx * 0.17, b.ry * 0.92, 0, 0, TAU);
+      snowCtx.fillStyle = 'rgba(18,12,8,0.85)';
+      snowCtx.fill();
+
+      snowCtx.restore();
+    }
+
+    /* ---- snowflakes ---- */
+    snowCtx.globalAlpha = 1;
+    for (i = 0; i < flakes.length; i++) {
+      f = flakes[i];
+
+      var sway = Math.sin(snowTime * 0.001 * f.swaySpeed + f.phase) * f.swayAmp;
+
+      f.y += f.vy * dt;
+      f.x += (f.vx + wind * 0.85 + sway * 0.55) * dt;
+
+      if (f.y > snowH + 14) {
+        f.y = -14 - Math.random() * 30;
+        f.x = Math.random() * snowW;
+      }
+      if (f.x < -18) f.x = snowW + 16;
+      if (f.x > snowW + 18) f.x = -16;
+
+      // soft halo
+      snowCtx.globalAlpha = f.opacity * 0.30;
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r * 2.1, 0, TAU);
+      snowCtx.fillStyle = '#ffffff';
+      snowCtx.fill();
+
+      // core
+      snowCtx.globalAlpha = f.opacity;
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, TAU);
+      snowCtx.fillStyle = '#ffffff';
+      snowCtx.fill();
+    }
+
+    snowCtx.globalAlpha = 1;
+  }
+
+  function snowLoop(timestamp) {
+    if (!snowRunning) return;
+
+    if (!snowLastTime) snowLastTime = timestamp;
+    var delta = timestamp - snowLastTime;
+    snowLastTime = timestamp;
+
+    // skip huge frame gaps (tab was hidden)
+    if (delta > 200) delta = 16.6667;
+
+    drawFrame(delta);
+    snowRaf = window.requestAnimationFrame(snowLoop);
+  }
+
+  function startSnow() {
+    if (!snowCtx || snowRunning) return;
+    snowRunning = true;
+    snowLastTime = 0;
+    snowRaf = window.requestAnimationFrame(snowLoop);
+  }
+
+  function stopSnow() {
+    snowRunning = false;
+    if (snowRaf) {
+      window.cancelAnimationFrame(snowRaf);
+      snowRaf = null;
+    }
+    if (snowCtx) {
+      snowCtx.clearRect(0, 0, snowW, snowH);
+    }
+  }
+
+  /* resize (debounced) */
+  var snowResizeTimer = null;
+  function onSnowResize() {
+    if (snowResizeTimer) clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(function () {
+      resizeSnow();
+    }, 160);
+  }
+
+  if (snowCtx) {
+    resizeSnow();
+    window.addEventListener('resize', onSnowResize);
+    window.addEventListener('orientationchange', onSnowResize);
+  }
+
+  /* pause when page hidden */
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden) {
+      if (snowRaf) {
+        window.cancelAnimationFrame(snowRaf);
+        snowRaf = null;
+      }
+      snowRunning = false;
+    } else {
+      if (!body.classList.contains('no-anim')) {
+        startSnow();
+      }
+    }
+  });
+
+  /* ---------------------------------------------------------
+     8. ANIMATION TOGGLE
+     --------------------------------------------------------- */
+  var animToggle = doc.getElementById('animToggle');
+  var animationsOn = !prefersReduced;
+
+  function applyAnimationState() {
+    if (animationsOn) {
+      body.classList.remove('no-anim');
+      body.classList.add('anim-on');
+      if (snowCtx) startSnow();
+      if (animToggle) {
+        animToggle.classList.remove('off');
+        animToggle.setAttribute('aria-pressed', 'true');
+      }
+    } else {
+      body.classList.add('no-anim');
+      body.classList.remove('anim-on');
+      stopSnow();
+      if (animToggle) {
+        animToggle.classList.add('off');
+        animToggle.setAttribute('aria-pressed', 'false');
+      }
+    }
+  }
+
+  if (animToggle) {
+    animToggle.addEventListener('click', function () {
+      animationsOn = !animationsOn;
+      applyAnimationState();
+    });
+  }
+
+  // Initial state (after canvas is ready)
+  applyAnimationState();
+
+  // If reduced motion becomes active later
+  try {
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var mqHandler = function (ev) {
+      if (ev.matches) {
+        animationsOn = false;
+        applyAnimationState();
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', mqHandler);
+    else if (mq.addListener) mq.addListener(mqHandler);
+  } catch (e) { /* noop */ }
+
+  /* ---------------------------------------------------------
+     9. VIDEO LAZY ENHANCEMENT
+     --------------------------------------------------------- */
+  var videos = Array.prototype.slice.call(doc.querySelectorAll('video'));
+  videos.forEach(function (v) {
+    v.setAttribute('preload', 'none');
+    // Make sure nothing autoplays
+    v.autoplay = false;
+    v.loop = false;
+
+    v.addEventListener('play', function () {
+      // Pause any other playing video to save resources
+      videos.forEach(function (other) {
+        if (other !== v && !other.paused) {
+          try { other.pause(); } catch (err) { /* noop */ }
+        }
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------
+     10. SMOOTH SCROLL FALLBACK (older browsers)
+     --------------------------------------------------------- */
+  var supportsSmooth = 'scrollBehavior' in doc.documentElement.style;
+  if (!supportsSmooth) {
+    doc.addEventListener('click', function (ev) {
+      var target = ev.target;
+      while (target && target !== doc && target.tagName !== 'A') target = target.parentNode;
+      if (!target || target.tagName !== 'A') return;
+
+      var href = target.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+
+      var el = doc.querySelector(href);
+      if (!el) return;
+
+      ev.preventDefault();
+      var navH = nav ? nav.offsetHeight : 66;
+      var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - navH - 12;
+      window.scrollTo(0, Math.max(0, top));
+    });
+  }
+
+  /* ---------------------------------------------------------
+     11. IMAGE FALLBACK (keeps the frame elegant if photo fails)
+     --------------------------------------------------------- */
+  var heroPhoto = doc.querySelector('.photo-frame img');
+  if (heroPhoto) {
+    heroPhoto.addEventListener('error', function () {
+      heroPhoto.style.background =
+        'linear-gradient(150deg, #123a2b 0%, #0b2419 55%, #1a2f24 100%)';
+      heroPhoto.setAttribute('aria-label',
+        'Arman Sarwar — Specialty Coffee Barista and Trainer, Doha, Qatar');
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

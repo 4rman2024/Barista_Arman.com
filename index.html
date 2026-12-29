@@ -133,6 +133,64 @@ body.no-scroll,body.menu-open{overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ============================================================
+   0. 2-SECOND LATTE ART INTRO (Anthesis Style)
+   ============================================================ */
+.latte-intro{
+  position:fixed;inset:0;z-index:99999;
+  background:#070504;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .9s ease, transform .9s ease;
+  overflow:hidden;
+}
+.latte-intro.hide-intro{opacity:0;transform:scale(1.04);pointer-events:none}
+.lnt-glow{
+  position:absolute;inset:-20%;pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(180,95,35,.35), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(160,85,30,.28), transparent 50%);
+}
+.lnt-brand{
+  position:relative;font-family:var(--font-d);
+  color:#e8d8c3;letter-spacing:.12em;
+  margin-bottom:1.2rem;font-size:1.15rem;
+}
+.lnt-card{
+  position:relative;width:min(88vw,760px);aspect-ratio:16/9;
+  border:1px solid rgba(198,164,119,.28);border-radius:14px;
+  background:rgba(10,7,5,.72);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.8);
+}
+.lnt-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:.55;
+  filter:brightness(.75) contrast(1.1);
+  animation:lntBloom 4s ease-out forwards;
+}
+@keyframes lntBloom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.lnt-top,.lnt-bottom{
+  position:absolute;left:1.2rem;right:1.2rem;z-index:2;
+  display:flex;justify-content:space-between;
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(232,216,195,.7);
+}
+.lnt-top{top:1rem}
+.lnt-bottom{bottom:1rem;justify-content:center}
+.lnt-text{position:relative;z-index:2;text-align:center;padding:0 1.5rem}
+.lnt-text h1{
+  font-family:var(--font-d);font-weight:500;
+  font-size:clamp(1.5rem,5vw,2.9rem);line-height:1.15;
+  color:#f6eee2;margin:0 0 .7rem;
+  text-shadow:0 2px 20px rgba(0,0,0,.8);
+}
+.lnt-text p{
+  font-size:clamp(.72rem,1.8vw,.95rem);
+  color:rgba(232,216,195,.85);
+  max-width:380px;margin:0 auto;
+}
+
+/* ============================================================
    2. LAYOUT
    ============================================================ */
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
@@ -326,32 +384,20 @@ body.no-scroll,body.menu-open{overflow:hidden}
   line-height:1.02;letter-spacing:-.01em;color:var(--ivory);
   margin:16px 0 12px;
 }
-.hero-name .ch{display:inline-block}
-.js .hero-name .ch{
-  opacity:0;
-  transform:translateY(.42em);
-  animation:chIn .95s var(--ease) forwards;
-  animation-delay:calc(240ms + var(--i) * 55ms);
-}
-@keyframes chIn{ to{ opacity:1; transform:none } }
-
 .hero-role{
   font-size:clamp(.74rem,2.4vw,.86rem);
   letter-spacing:.32em;text-transform:uppercase;
   color:var(--gold);font-weight:500;
-  animation:fadeUp .9s var(--ease) .95s both;
 }
 .hero-tagline{
   font-family:var(--font-d);font-style:italic;
   font-size:clamp(1.05rem,3.2vw,1.35rem);
   color:var(--ivory-75);margin-top:14px;
-  animation:fadeUp .9s var(--ease) 1.1s both;
 }
 .hero-meta{
   display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
   margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ivory-60);
-  animation:fadeUp .9s var(--ease) 1.25s both;
 }
 .hero-meta .sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
 .hero-meta svg{width:13px;height:13px;color:var(--gold);vertical-align:middle}
@@ -361,20 +407,12 @@ body.no-scroll,body.menu-open{overflow:hidden}
 .hero-cta{
   display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
   margin-top:34px;
-  animation:fadeUp .9s var(--ease) 1.4s both;
 }
 @media (min-width:960px){ .hero-cta{justify-content:flex-start} }
 @media (max-width:520px){ .hero-cta .btn{width:100%} }
 
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:none}
-}
-
 /* portrait */
-.portrait-wrap{
-  animation:floaty 8s ease-in-out 1.8s infinite;
-}
+.portrait-wrap{animation:floaty 8s ease-in-out 1.8s infinite}
 @keyframes floaty{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-10px)}
@@ -386,10 +424,7 @@ body.no-scroll,body.menu-open{overflow:hidden}
   border-radius:50% 50% 3px 3px / 42% 42% 3px 3px;
   background:linear-gradient(150deg, rgba(230,207,168,.95), rgba(198,164,119,.35) 32%, rgba(198,164,119,.08) 55%, rgba(198,164,119,.8));
   box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 70px rgba(198,164,119,.1);
-  opacity:0;transform:translateY(30px) scale(.97);
-  animation:portraitIn 1.2s var(--ease) .25s forwards;
 }
-@keyframes portraitIn{ to{ opacity:1; transform:none } }
 .portrait::before{
   content:"";position:absolute;inset:-16%;z-index:-1;
   background:radial-gradient(circle at 50% 45%, rgba(198,164,119,.18), transparent 62%);
@@ -441,6 +476,11 @@ body.no-scroll,body.menu-open{overflow:hidden}
    ============================================================ */
 .about-grid{display:grid;gap:30px;align-items:start}
 @media (min-width:900px){ .about-grid{grid-template-columns:1.5fr 1fr;gap:48px} }
+.lnt-strip{
+  width:100%;height:160px;object-fit:cover;
+  border-radius:8px;border:1px solid var(--line);
+  margin-bottom:20px;filter:brightness(.88);
+}
 .about-text p{
   color:var(--ivory-60);font-size:.97rem;line-height:1.92;margin-bottom:16px;
 }
@@ -488,545 +528,244 @@ body.no-scroll,body.menu-open{overflow:hidden}
 .focus-card p{font-size:.82rem;color:var(--ivory-45);line-height:1.65}
 
 /* ============================================================
-   7. SKILLS
+   7. SKILLS (With Different Latte Art Image Per Card)
    ============================================================ */
 .skills-grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:600px){ .skills-grid{grid-template-columns:repeat(2,1fr)} }
 @media (min-width:960px){ .skills-grid{grid-template-columns:repeat(3,1fr);gap:16px} }
 .skill-card{
-  position:relative;padding:26px 22px;
+  position:relative;padding:0;overflow:hidden;
   border:1px solid var(--line);
   background:linear-gradient(160deg, rgba(41,35,31,.5), rgba(27,20,16,.22));
-  transition:transform .45s var(--ease), border-color .45s, background .45s, box-shadow .45s;
+  transition:transform .45s var(--ease), border-color .45s;
 }
-.skill-card::before{
-  content:"";position:absolute;top:0;left:0;width:100%;height:1px;
-  background:linear-gradient(90deg, transparent, var(--gold), transparent);
-  transform:scaleX(0);transition:transform .55s var(--ease);
+.skill-card:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.skill-card-img{
+  width:100%;height:175px;object-fit:cover;
+  filter:brightness(.88);
+  border-bottom:1px solid var(--line);
+  transition:transform .6s var(--ease), filter .4s ease;
 }
-.skill-card:hover{
-  transform:translateY(-6px);border-color:var(--line-2);
-  background:linear-gradient(160deg, rgba(41,35,31,.78), rgba(27,20,16,.35));
-  box-shadow:0 24px 52px rgba(0,0,0,.45);
-}
-.skill-card:hover::before{ transform:scaleX(1) }
-.skill-ico{
-  display:grid;place-items:center;width:44px;height:44px;margin-bottom:18px;
-  border:1px solid var(--line-2);color:var(--gold);
-  transition:transform .45s var(--ease), background .45s;
-}
-.skill-ico svg{width:22px;height:22px}
-.skill-card:hover .skill-ico{ transform:translateY(-2px); background:rgba(198,164,119,.08) }
+.skill-card:hover .skill-card-img{transform:scale(1.05);filter:brightness(.98)}
+.skill-body{padding:22px}
 .skill-card h3{
-  font-family:var(--font-d);font-size:1.32rem;font-weight:500;
-  line-height:1.2;color:var(--ivory);margin-bottom:6px;
+  font-family:var(--font-d);font-size:1.35rem;font-weight:500;
+  color:var(--ivory);margin-bottom:8px;
 }
-.skill-card p{font-size:.82rem;line-height:1.65;color:var(--ivory-45)}
+.skill-card p{font-size:.83rem;color:var(--ivory-60);line-height:1.65}
 
 /* ============================================================
    8. EXPERIENCE TIMELINE
    ============================================================ */
-.timeline{position:relative;max-width:920px;margin:0 auto}
-.tl-line{
-  position:absolute;left:7px;top:0;bottom:0;width:1px;
-  background:linear-gradient(180deg, transparent, rgba(198,164,119,.45) 8%, rgba(198,164,119,.45) 92%, transparent);
+.timeline{position:relative;max-width:840px;margin:0 auto;padding-left:28px}
+.timeline::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg, var(--gold), rgba(198,164,119,.1));
 }
-.tl-item{position:relative;padding-left:38px;margin-bottom:18px}
-.tl-item:last-child{margin-bottom:0}
-.tl-dot{
-  position:absolute;left:1px;top:30px;width:13px;height:13px;
-  border-radius:50%;border:1px solid var(--gold);background:var(--bg);
-  display:grid;place-items:center;
-}
-.tl-dot::after{
-  content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);
-  box-shadow:0 0 10px rgba(198,164,119,.9);
-}
-.tl-card{
-  padding:24px 22px 22px;border:1px solid var(--line);
-  background:linear-gradient(150deg, rgba(41,35,31,.5), rgba(27,20,16,.2));
-  transition:border-color .4s, transform .4s var(--ease), background .4s;
-}
-.tl-item:hover .tl-card{
-  border-color:var(--line-2);transform:translateY(-3px);
-  background:linear-gradient(150deg, rgba(41,35,31,.72), rgba(27,20,16,.3));
+.tl-item{position:relative;padding-bottom:38px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-28px;top:6px;width:9px;height:9px;
+  border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 4px rgba(198,164,119,.15);
 }
 .tl-date{
-  display:inline-block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);border:1px solid var(--line);padding:6px 11px;margin-bottom:13px;
-}
-.tl-company{
-  font-family:var(--font-d);font-size:1.34rem;font-weight:500;
-  line-height:1.2;color:var(--ivory);
+  font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
 }
 .tl-role{
-  margin-top:7px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gold);
+  font-family:var(--font-d);font-size:1.45rem;font-weight:500;
+  color:var(--ivory);line-height:1.2;
 }
-.tl-loc{margin-top:6px;font-size:.78rem;color:var(--ivory-45)}
-
-@media (min-width:860px){
-  .tl-line{left:50%;transform:translateX(-.5px)}
-  .tl-item{width:50%;padding-left:0;padding-right:44px;text-align:right}
-  .tl-item:nth-of-type(even){margin-left:50%;padding-right:0;padding-left:44px;text-align:left}
-  .tl-item .tl-dot{left:auto;right:-7px}
-  .tl-item:nth-of-type(even) .tl-dot{left:-7px;right:auto}
+.tl-company{
+  font-size:.8rem;letter-spacing:.08em;color:var(--ivory-45);
+  margin:4px 0 10px;
 }
+.tl-desc{font-size:.88rem;color:var(--ivory-60);line-height:1.75}
 
 /* ============================================================
-   9. PORTFOLIO
+   9. PORTFOLIO GALLERY
    ============================================================ */
-.pf-filters{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px;
+.pf-grid{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
 }
-.pf-filter{
-  padding:10px 16px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ivory-60);border:1px solid var(--line);background:transparent;
-  transition:color .3s, border-color .3s, background .3s;
-}
-.pf-filter:hover{color:var(--ivory);border-color:var(--line-2)}
-.pf-filter.is-active{color:#0B0908;background:var(--gold);border-color:var(--gold)}
-
-.pf-grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media (min-width:620px){ .pf-grid{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:980px){ .pf-grid{grid-template-columns:repeat(3,1fr);gap:16px} }
-
 .pf-card{
-  position:relative;display:block;padding:0;overflow:hidden;
-  border:1px solid var(--line);background:var(--bg-2);
-  transition:border-color .4s, transform .4s var(--ease), box-shadow .4s;
+  position:relative;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(160deg, rgba(41,35,31,.55), rgba(27,20,16,.25));
+  transition:transform .45s var(--ease), border-color .45s;
 }
-.pf-card:hover{
-  border-color:var(--line-2);transform:translateY(-4px);
-  box-shadow:0 22px 48px rgba(0,0,0,.5);
+.pf-card:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.pf-card img{
+  width:100%;height:230px;object-fit:cover;
+  filter:brightness(.9);
+  transition:transform .7s var(--ease), filter .4s ease;
 }
-.pf-card.pop{ animation:cardIn .55s var(--ease) both }
-@keyframes cardIn{
-  from{ opacity:0; transform:translateY(14px) scale(.98) }
-  to{ opacity:1; transform:none }
+.pf-card:hover img{transform:scale(1.06);filter:brightness(1)}
+.pf-meta{padding:16px 18px}
+.pf-title{
+  font-family:var(--font-d);font-size:1.15rem;font-weight:500;
+  color:var(--ivory);
 }
-.pf-media{
-  position:relative;aspect-ratio:16/10;
-  background-size:cover;background-position:center;overflow:hidden;
-}
-.pf-media img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transition:transform .8s var(--ease);
-}
-.pf-card:hover .pf-media img{ transform:scale(1.06) }
-.pf-media::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg, rgba(11,9,8,0) 42%, rgba(11,9,8,.55));
-}
-.pf-play{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;
-  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(11,9,8,.55);border:1px solid var(--gold);color:var(--gold);
-  transition:background .35s, color .35s, transform .35s var(--ease);
-}
-.pf-play svg{width:18px;height:18px;margin-left:3px}
-.pf-card:hover .pf-play{background:var(--gold);color:#0B0908;transform:translate(-50%,-50%) scale(1.05)}
-.pf-info{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:14px 16px;border-top:1px solid var(--line);
-}
-.pf-title{font-family:var(--font-d);font-size:1.06rem;color:var(--ivory)}
-.pf-cat{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.pf-empty{
-  text-align:center;color:var(--ivory-45);font-size:.82rem;letter-spacing:.06em;
-  padding:36px 0;
+.pf-tag{
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-top:4px;
 }
 
 /* ============================================================
-   10. CERTIFICATES
+   10. RECRUITER SHEET
    ============================================================ */
-.cert-grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media (min-width:620px){ .cert-grid{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:980px){ .cert-grid{grid-template-columns:repeat(3,1fr);gap:16px} }
-.cert-card{
-  display:block;border:1px solid var(--line);background:var(--bg-2);
-  transition:border-color .4s, transform .4s var(--ease);
+.recruiter-sheet{
+  max-width:900px;margin:0 auto;
+  border:1px solid var(--line-2);
+  background:linear-gradient(160deg, rgba(41,35,31,.55), rgba(27,20,16,.25));
+  padding:clamp(24px,5vw,42px);
 }
-.cert-card:hover{border-color:var(--line-2);transform:translateY(-4px)}
-.cert-thumb{
-  position:relative;display:block;aspect-ratio:4/3;
-  background-size:cover;background-position:center;overflow:hidden;
+.recruiter-sheet h2{
+  font-family:var(--font-d);font-size:1.75rem;font-weight:500;color:var(--gold);
+  margin-bottom:18px;
 }
-.cert-thumb img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+.recruiter-grid{
+  display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  margin-bottom:22px;
 }
-.cert-info{display:block;padding:14px 16px;border-top:1px solid var(--line)}
-.cert-title{display:block;font-family:var(--font-d);font-size:1.06rem;color:var(--ivory)}
-.cert-org{display:block;font-size:.72rem;color:var(--gold);letter-spacing:.08em;margin-top:4px}
-.cert-date{display:block;font-size:.68rem;color:var(--ivory-45);margin-top:2px}
+.recruiter-item span{
+  display:block;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:4px;
+}
+.recruiter-item strong{
+  font-size:.88rem;font-weight:500;color:var(--ivory);
+}
+.recruiter-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
 /* ============================================================
    11. CONTACT
    ============================================================ */
 .contact-panel{
-  position:relative;max-width:820px;margin:0 auto;
-  padding:clamp(30px,6vw,56px) clamp(18px,5vw,48px);
-  text-align:center;border:1px solid var(--line-2);
-  background:linear-gradient(160deg, rgba(41,35,31,.5), rgba(11,9,8,.4));
-  overflow:hidden;
-}
-.contact-panel::before{
-  content:"";position:absolute;left:50%;top:-120px;width:420px;height:420px;
-  transform:translateX(-50%);
-  background:radial-gradient(circle, rgba(198,164,119,.12), transparent 65%);
-  pointer-events:none;
+  max-width:760px;margin:0 auto;text-align:center;
+  border:1px solid var(--line);
+  background:linear-gradient(160deg, rgba(41,35,31,.5), rgba(27,20,16,.2));
+  padding:clamp(30px,6vw,54px);
 }
 .contact-panel h2{
-  position:relative;font-family:var(--font-d);font-weight:500;
-  font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:16px 0 0;
+  font-family:var(--font-d);font-size:clamp(1.9rem,4.5vw,2.7rem);
+  font-weight:500;color:var(--ivory);margin-bottom:12px;
 }
-.contact-panel h2 em{font-style:italic;color:var(--gold)}
-.contact-panel .sec-sub{position:relative;max-width:520px;margin:16px auto 30px}
-.contact-actions{
-  position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
-}
-.contact-actions .btn{flex:1 1 auto;min-width:160px;max-width:100%}
-.contact-info{
-  position:relative;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
-  margin:30px 0 0;padding:24px 0 0;border-top:1px solid var(--line);
-  font-size:.76rem;color:var(--ivory-60);
-}
-.contact-info a,.contact-info span{display:inline-flex;align-items:center;gap:8px;color:inherit}
-.contact-info a:hover{color:var(--gold)}
-.contact-info svg{width:14px;height:14px;color:var(--gold);flex:0 0 14px}
+.contact-panel p{color:var(--ivory-60);font-size:.92rem;margin-bottom:26px}
+.contact-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 
 /* ============================================================
    12. FOOTER
    ============================================================ */
 .footer{
-  padding:48px 20px 104px;text-align:center;
-  border-top:1px solid rgba(198,164,119,.08);
-  background:linear-gradient(180deg, transparent, rgba(0,0,0,.28));
+  border-top:1px solid rgba(198,164,119,.1);
+  padding:34px 0;text-align:center;
+  color:var(--ivory-45);font-size:.74rem;letter-spacing:.08em;
 }
-.footer-mark{width:48px;height:48px;margin:0 auto 18px}
-.footer-name{font-family:var(--font-d);font-size:1.3rem;color:var(--ivory);letter-spacing:.04em}
-.footer-role{
-  margin-top:6px;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--gold);
-}
-.footer-tag{
-  margin-top:14px;font-family:var(--font-d);font-style:italic;
-  font-size:1rem;color:var(--ivory-45);
-}
-.footer-copy{margin-top:20px;font-size:.68rem;letter-spacing:.06em;color:var(--ivory-25)}
-
-/* ============================================================
-   13. FLOATING BUTTONS
-   ============================================================ */
-.fab-wa{
-  position:fixed;right:20px;bottom:24px;z-index:950;
-  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(150deg,#14100D,#0B0908);
-  border:1px solid rgba(198,164,119,.5);
-  box-shadow:0 14px 34px rgba(0,0,0,.55);
-  transition:transform .35s var(--ease), border-color .35s, box-shadow .35s;
-}
-.fab-wa svg{width:26px;height:26px;color:#25D366}
-.fab-wa:hover{
-  transform:translateY(-3px);border-color:var(--gold);
-  box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 30px rgba(198,164,119,.25);
-}
-.fab-wa::after{
-  content:"";position:absolute;inset:-1px;border-radius:50%;
-  border:1px solid rgba(198,164,119,.5);pointer-events:none;
-  animation:pulseRing 3s ease-out infinite;
-}
-@keyframes pulseRing{
-  0%{ transform:scale(1); opacity:.6 }
-  70%,100%{ transform:scale(1.6); opacity:0 }
-}
-
-.back-top{
-  position:fixed;right:24px;bottom:96px;z-index:940;
-  width:46px;height:46px;border-radius:2px;display:grid;place-items:center;
-  background:rgba(11,9,8,.82);border:1px solid var(--line-2);color:var(--gold);
-  opacity:0;visibility:hidden;transform:translateY(10px);
-  transition:opacity .35s, visibility .35s, transform .35s var(--ease), border-color .3s;
-}
-.back-top svg{width:17px;height:17px}
-.back-top.is-show{ opacity:1; visibility:visible; transform:none }
-.back-top:hover{ border-color:var(--gold) }
-
-/* ============================================================
-   14. LIGHTBOX
-   ============================================================ */
-.lightbox{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:16px}
-.lb-backdrop{
-  position:absolute;inset:0;background:rgba(5,4,3,.92);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  opacity:0;transition:opacity .3s;
-}
-.lightbox.is-open .lb-backdrop{ opacity:1 }
-.lb-close{
-  position:absolute;top:14px;right:14px;z-index:3;
-  width:40px;height:40px;display:grid;place-items:center;
-  border:1px solid var(--line-2);color:var(--gold);font-size:1.3rem;line-height:1;
-  background:rgba(11,9,8,.75);
-}
-.lb-close:hover{ border-color:var(--gold) }
-.lb-content{
-  position:relative;z-index:2;width:min(1000px,100%);max-height:100%;
-  display:flex;flex-direction:column;gap:12px;
-  opacity:0;transform:scale(.97);
-  transition:opacity .35s, transform .35s var(--ease);
-}
-.lightbox.is-open .lb-content{ opacity:1; transform:none }
-.lb-media{
-  background:#000;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
-}
-.lb-media video,.lb-media img{width:100%;max-height:74vh;object-fit:contain;background:#000}
-.lb-missing{
-  width:100%;aspect-ratio:16/10;background-size:cover;background-position:center;
-  display:grid;place-items:center;text-align:center;padding:20px;
-  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-60);
-}
-.lb-caption{
-  display:flex;justify-content:space-between;gap:12px;
-  font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-60);
-}
-
-/* ============================================================
-   15. RECRUITER MODAL
-   ============================================================ */
-.recruiter{
-  position:fixed;inset:0;z-index:1200;display:flex;justify-content:center;align-items:flex-start;
-}
-.recruiter-backdrop{
-  position:absolute;inset:0;background:rgba(5,4,3,.82);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  opacity:0;transition:opacity .35s;
-}
-.recruiter-sheet{
-  position:relative;z-index:1;width:min(900px,100%);max-height:100vh;overflow-y:auto;
-  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(180deg,#12100E,#0B0908 72%);
-  border:1px solid var(--line-2);
-  padding:26px 20px 36px;
-  opacity:0;transform:translateY(-18px);
-  transition:opacity .4s var(--ease), transform .4s var(--ease);
-}
-.recruiter.is-open .recruiter-backdrop{ opacity:1 }
-.recruiter.is-open .recruiter-sheet{ opacity:1; transform:none }
-@media (min-width:900px){
-  .recruiter{align-items:center;padding:40px 20px}
-  .recruiter-sheet{max-height:calc(100vh - 80px);padding:34px 38px 42px}
-}
-
-.rec-head{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.rec-mark{width:50px;height:50px;flex:0 0 50px}
-.rec-head h2{
-  font-family:var(--font-d);font-weight:500;font-size:1.95rem;line-height:1.1;
-  color:var(--ivory);
-}
-.rec-head p{
-  margin-top:6px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ivory-45);
-}
-.rec-close{
-  margin-left:auto;flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;
-  border:1px solid var(--line-2);color:var(--gold);font-size:1.3rem;line-height:1;
-  transition:border-color .3s, background .3s;
-}
-.rec-close:hover{border-color:var(--gold);background:rgba(198,164,119,.08)}
-
-.rec-sec{padding:24px 0;border-bottom:1px solid var(--line)}
-.rec-sec:last-child{border-bottom:0}
-.rec-sec h3{
-  font-family:var(--font-d);font-weight:500;font-size:1.3rem;
-  color:var(--gold);margin-bottom:14px;letter-spacing:.02em;
-}
-.rec-sec p{font-size:.88rem;line-height:1.85;color:var(--ivory-60)}
-
-.rec-exp{display:grid;gap:14px}
-.rec-exp li{padding-left:14px;border-left:1px solid var(--line-2);display:grid;gap:2px}
-.rec-exp strong{font-weight:500;font-size:.92rem;color:var(--ivory);letter-spacing:.01em}
-.rec-exp .rec-role{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.rec-exp .rec-meta{font-size:.72rem;color:var(--ivory-45);letter-spacing:.04em}
-
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  font-size:.66rem;letter-spacing:.06em;padding:7px 12px;
-  border:1px solid var(--line);color:var(--ivory-75);
-  background:rgba(198,164,119,.04);
-}
-.rec-contact{display:grid;gap:10px}
-.rec-contact a,.rec-contact span{
-  display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--ivory-60);
-}
-.rec-contact a:hover{color:var(--gold)}
-.rec-contact svg{width:15px;height:15px;color:var(--gold);flex:0 0 15px}
-
-.rec-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.rec-actions .btn{flex:1 1 170px}
-
-/* ============================================================
-   16. TOAST
-   ============================================================ */
-.toast{
-  position:fixed;left:50%;bottom:90px;z-index:980;
-  transform:translate(-50%,16px);
-  padding:12px 24px;border-radius:2px;
-  font-size:.74rem;letter-spacing:.08em;font-weight:500;color:#0B0908;
-  background:linear-gradient(135deg,#E0C69B,#C6A477);
-  box-shadow:0 16px 44px rgba(0,0,0,.5), 0 0 30px rgba(198,164,119,.3);
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .3s, transform .35s var(--ease), visibility .3s;
-  max-width:calc(100vw - 40px);text-align:center;
-}
-.toast.show{ opacity:1; visibility:visible; transform:translate(-50%,0) }
-
-/* ============================================================
-   17. REVEAL
-   ============================================================ */
-.js .reveal{
-  opacity:0;transform:translateY(26px);
-  transition:opacity .9s var(--ease), transform .9s var(--ease);
-  transition-delay:var(--d,0ms);
-}
-.js .reveal.is-in{ opacity:1; transform:none }
-
-/* ============================================================
-   18. REDUCED MOTION
-   ============================================================ */
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation-duration:.001ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;
-  }
-  .js .reveal{opacity:1 !important;transform:none !important}
-  .js .hero-name .ch{opacity:1 !important;transform:none !important}
-  .portrait{opacity:1 !important;transform:none !important}
-}
-
-/* ============================================================
-   19. PRINT (Recruiter profile)
-   ============================================================ */
-@media print{
-  body.rec-open > *:not(#recruiter):not(#sprite){ display:none !important }
-  body.rec-open{ background:#fff !important }
-  body.rec-open #recruiter{
-    position:static !important;display:block !important;padding:0 !important;
-  }
-  body.rec-open #recruiter .recruiter-backdrop{ display:none !important }
-  body.rec-open .recruiter-sheet{
-    position:static !important;width:100% !important;max-height:none !important;
-    overflow:visible !important;background:#fff !important;color:#000 !important;
-    border:0 !important;transform:none !important;opacity:1 !important;padding:0 !important;
-    box-shadow:none !important;
-  }
-  body.rec-open .recruiter-sheet *{
-    color:#000 !important;border-color:#bbb !important;background:transparent !important;
-    box-shadow:none !important;text-shadow:none !important;
-  }
-  body.rec-open .rec-close,
-  body.rec-open .rec-actions,
-  body.rec-open .rec-mark{ display:none !important }
-}
+.footer strong{color:var(--gold);font-weight:500}
 </style>
 </head>
 
 <body>
 
-<!-- ===================== SVG SPRITE ===================== -->
-<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="baGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#E6CFA8"/>
-      <stop offset=".5" stop-color="#C6A477"/>
-      <stop offset="1" stop-color="#9A7B52"/>
-    </linearGradient>
-    <symbol id="ba-mark" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="29.5" fill="none" stroke="url(#baGold)" stroke-width="1.6"/>
-      <circle cx="32" cy="32" r="25" fill="none" stroke="url(#baGold)" stroke-width=".7" opacity=".55"/>
-      <text x="32" y="39" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="25" font-weight="600" fill="url(#baGold)" letter-spacing="1.5">BA</text>
-      <g transform="translate(32 48) rotate(22)">
-        <ellipse rx="4" ry="6" fill="none" stroke="url(#baGold)" stroke-width="1.2"/>
-        <path d="M0 -4.2c1.5 2.2 1.5 6.2 0 8.4" fill="none" stroke="url(#baGold)" stroke-width=".9"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
+<!-- ============================================================
+     2-SECOND LATTE ART INTRO (Anthesis Style)
+     ============================================================ -->
+<div id="latte-intro" class="latte-intro">
+  <div class="lnt-glow"></div>
+  <div class="lnt-brand">✦ Barista Arman</div>
 
-<!-- ===================== NAVIGATION ===================== -->
+  <div class="lnt-card">
+    <div class="lnt-top">
+      <span>Arman Sarwar</span>
+      <span>POUR / 01</span>
+    </div>
+
+    <img src="assets/images/assets/latte-1.jpg"
+         alt="Signature latte art by Arman Sarwar, specialty coffee barista in Doha, Qatar"
+         class="lnt-img">
+
+    <div class="lnt-text">
+      <h1>It only blooms once,<br>and only in the crema.</h1>
+      <p>Specialty coffee barista in Doha — precision, warmth, and silence in every pour.</p>
+    </div>
+
+    <div class="lnt-bottom">ONE PITCHER · ONE CANVAS · POURED TO AWAKEN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#home" aria-label="Barista Arman — home">
-      <svg class="brand-mark" aria-hidden="true"><use href="#ba-mark"></use></svg>
+    <a class="brand" href="#top" aria-label="Barista Arman Home">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="#C6A477" stroke-width="1.2"/>
+        <path d="M15 21h15v9a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6v-9Z" stroke="#C6A477" stroke-width="1.3"/>
+        <path d="M30 23h2.5a3.5 3.5 0 0 1 0 7H30" stroke="#C6A477" stroke-width="1.3"/>
+        <path d="M19 17c0-2 1.5-2.5 1.5-4.5M24 17c0-2 1.5-2.5 1.5-4.5" stroke="#C6A477" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
       <span class="brand-text">Barista <em>Arman</em></span>
     </a>
 
-    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-      <a class="nav-link" href="#home" data-i18n="nav.home">Home</a>
-      <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
-      <a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a>
-      <a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a>
-      <a class="nav-link" href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-      <a class="nav-link" href="#certificates" id="navCert" data-i18n="nav.certificates">Certificates</a>
-      <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+      <a class="nav-link is-active" href="#about" data-en="About" data-bn="আমার সম্পর্কে">About</a>
+      <a class="nav-link" href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+      <a class="nav-link" href="#experience" data-en="Experience" data-bn="অভিজ্ঞতা">Experience</a>
+      <a class="nav-link" href="#portfolio" data-en="Portfolio" data-bn="পোর্টফোলিও">Portfolio</a>
+      <a class="nav-link" href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
 
       <div class="nav-extra">
-        <button class="nav-rec" type="button" data-rec-open data-i18n="nav.recruiters">For Recruiters</button>
-        <button class="lang-btn" type="button" aria-label="Switch to Bengali">বাংলা</button>
+        <a class="nav-rec" href="cv.pdf" target="_blank" rel="noopener" data-en="Recruiter CV" data-bn="সিভি দেখুন">Recruiter CV</a>
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
       </div>
     </nav>
-
-    <button class="nav-toggle" id="navToggle" type="button"
-            aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span>
-    </button>
   </div>
 </header>
 
-<main>
-
-  <!-- ===================== HOME / HERO ===================== -->
-  <section class="hero" id="home">
-    <div class="wrap hero-grid">
-
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow" data-i18n="hero.eyebrow">Barista Arman</span>
+        <span class="eyebrow" data-en="Specialty Coffee Barista" data-bn="স্পেশালিটি কফি বারিস্তা">Specialty Coffee Barista</span>
+        <h1 class="hero-name">Arman Sarwar</h1>
+        <p class="hero-role" data-en="Doha, Qatar · 5+ Years F&B Experience" data-bn="দোহা, কাতার · ৫+ বছরের F&B অভিজ্ঞতা">Doha, Qatar · 5+ Years F&B Experience</p>
+        <p class="hero-tagline" data-en="Crafting Coffee. Creating Experiences." data-bn="Crafting Coffee. Creating Experiences.">Crafting Coffee. Creating Experiences.</p>
 
-        <h1 class="hero-name" aria-label="Arman Sarwar">
-          <span class="ch" style="--i:0" aria-hidden="true">A</span><span class="ch" style="--i:1" aria-hidden="true">r</span><span class="ch" style="--i:2" aria-hidden="true">m</span><span class="ch" style="--i:3" aria-hidden="true">a</span><span class="ch" style="--i:4" aria-hidden="true">n</span><span class="ch" style="--i:5" aria-hidden="true">&nbsp;</span><span class="ch" style="--i:6" aria-hidden="true">S</span><span class="ch" style="--i:7" aria-hidden="true">a</span><span class="ch" style="--i:8" aria-hidden="true">r</span><span class="ch" style="--i:9" aria-hidden="true">w</span><span class="ch" style="--i:10" aria-hidden="true">a</span><span class="ch" style="--i:11" aria-hidden="true">r</span>
-        </h1>
-
-        <p class="hero-role" data-i18n="hero.role">Specialty Coffee Barista</p>
-        <p class="hero-tagline" data-i18n="hero.tagline">Crafting Coffee. Creating Experiences.</p>
-
-        <p class="hero-meta">
+        <div class="hero-meta">
           <span class="item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/>
-            </svg>
-            <span data-i18n="hero.location">Doha, Qatar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+            Doha, Qatar
           </span>
-          <span class="sep" aria-hidden="true"></span>
-          <span class="item" data-i18n="hero.exp">5+ Years in F&amp;B</span>
-        </p>
+          <span class="sep"></span>
+          <span class="item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            5+ Years
+          </span>
+          <span class="sep"></span>
+          <span class="item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M6 16V8l6-4 6 4v8"/></svg>
+            Blackout Specialty Coffee
+          </span>
+        </div>
 
         <div class="hero-cta">
-          <a class="btn btn-gold" href="cv.pdf" download data-cv-link>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>
-            </svg>
-            <span data-i18n="hero.downloadCV">Download CV</span>
+          <a class="btn btn-gold" href="#portfolio" data-en="View Latte Art" data-bn="লাটে আর্ট দেখুন">View Latte Art</a>
+          <a class="btn btn-wa" href="https://wa.me/97474044370" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.6 3a10 10 0 0 0 4.6 4.4c1.2.5 2.3.5 3.1-.1.3-.2.5-.6.5-1v-.4c0-.1-.1-.2-.3-.3Z"/></svg>
+            WhatsApp
           </a>
-
-          <a class="btn btn-wa" href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20get%20in%20touch%20about%20your%20specialty%20coffee%20work." target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
-            </svg>
-            <span data-i18n="hero.whatsapp">WhatsApp</span>
-          </a>
-
-          <a class="btn btn-ghost" href="#portfolio" data-i18n="hero.explore">Explore Portfolio</a>
         </div>
       </div>
 
@@ -1034,1536 +773,444 @@ body.no-scroll,body.menu-open{overflow:hidden}
         <div class="portrait-wrap">
           <div class="portrait">
             <div class="portrait-inner">
-              <img src="photo.jpg" alt="Arman Sarwar — Specialty Coffee Barista, Doha, Qatar"
-                   width="720" height="900" fetchpriority="high" decoding="async">
+              <img src="photo.jpg" alt="Arman Sarwar — Specialty Coffee Barista" width="360" height="450">
             </div>
-            <span class="portrait-badge" data-i18n="hero.badge">5+ Yrs F&amp;B</span>
+            <span class="portrait-badge">Barista Arman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <span class="cue-line"></span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT SECTION (Personal Photo + Latte Art Strip)
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-en="About Me" data-bn="আমার সম্পর্কে">About Me</span>
+      <h2 class="sec-title">Crafting Coffee <em>With Purpose</em></h2>
+      <p class="sec-sub" data-en="A specialty coffee barista dedicated to precision extraction, silky microfoam, and memorable café experiences." data-bn="নিখুঁত এক্সট্রাকশন, সিল্কি মাইক্রোফোম এবং স্মরণীয় ক্যাফে অভিজ্ঞতার জন্য নিবেদিত একজন স্পেশালিটি কফি বারিস্তা।">A specialty coffee barista dedicated to precision extraction, silky microfoam, and memorable café experiences.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <!-- Different Latte Art Picture in About -->
+        <img src="assets/images/assets/latte-14.jpg" alt="Latte art pour by Arman Sarwar" class="lnt-strip" loading="lazy">
+
+        <p data-en="I am Arman Sarwar — a specialty coffee barista based in Doha, Qatar with over 5 years of hands-on F&B experience across Qatar and Saudi Arabia. From dialing in espresso shots to pouring clean free-pour latte art, I treat every cup as a small canvas." data-bn="আমি আরমান সারওয়ার — কাতারের দোহায় অবস্থানরত একজন স্পেশালিটি কফি বারিস্তা, যার কাতার ও সৌদি আরবে ৫ বছরের বেশি হাতে-কলমে F&B অভিজ্ঞতা রয়েছে। এসপ্রেসো ক্যালিব্রেশন থেকে শুরু করে ফ্রি-পোর লাটে আর্ট পর্যন্ত প্রতিটি কাপকে আমি একটি ক্যানভাস হিসেবে দেখি।">
+          I am Arman Sarwar — a specialty coffee barista based in Doha, Qatar with over 5 years of hands-on F&B experience across Qatar and Saudi Arabia. From dialing in espresso shots to pouring clean free-pour latte art, I treat every cup as a small canvas.
+        </p>
+        <p data-en="Currently working with Blackout Specialty Coffee, I focus on recipe standardization, quality control, café workflow, and mentoring baristas to maintain consistency during peak hours." data-bn="বর্তমানে Blackout Specialty Coffee-তে কর্মরত অবস্থায় আমি রেসিপি স্ট্যান্ডার্ডাইজেশন, কোয়ালিটি কন্ট্রোল, ক্যাফে ওয়ার্কফ্লো এবং পিক আওয়ারে ধারাবাহিকতা বজায় রাখতে নতুন বারিস্তাদের গাইড করি।">
+          Currently working with Blackout Specialty Coffee, I focus on recipe standardization, quality control, café workflow, and mentoring baristas to maintain consistency during peak hours.
+        </p>
+        <p data-en="Whether it is a classic rosetta, a layered tulip, a bright V60, or a smooth cold brew, my goal is always the same: precision, warmth, and hospitality in every serve." data-bn="ক্লাসিক রোজেটা, লেয়ারড টিউলিপ, ব্রাইট V60 কিংবা স্মুথ কোল্ড ব্রু — সব ক্ষেত্রেই আমার লক্ষ্য এক: নিখুঁততা, উষ্ণতা এবং আন্তরিক আতিথেয়তা।">
+          Whether it is a classic rosetta, a layered tulip, a bright V60, or a smooth cold brew, my goal is always the same: precision, warmth, and hospitality in every serve.
+        </p>
+
+        <div class="focus-grid">
+          <div class="focus-card">
+            <div class="focus-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19h14M7 16V8h10v8M9 8V5h6v3"/></svg>
+            </div>
+            <h3 data-en="Extraction" data-bn="এক্সট্রাকশন">Extraction</h3>
+            <p data-en="Dialing in grind, dose, yield, and time for balanced sweetness and clarity." data-bn="সঠিক গ্রাইন্ড, ডোজ, ইল্ড ও টাইম ক্যালিব্রেট করে ব্যালান্সড স্বাদ নিশ্চিত করা।">Dialing in grind, dose, yield, and time for balanced sweetness and clarity.</p>
+          </div>
+
+          <div class="focus-card">
+            <div class="focus-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10Z"/></svg>
+            </div>
+            <h3 data-en="Milk Craft" data-bn="মিল্ক ক্রাফট">Milk Craft</h3>
+            <p data-en="Silky microfoam with glossy texture for crisp contrast and clean pours." data-bn="গ্লসি টেক্সচারের সিল্কি মাইক্রোফোম, যা ঝকঝকে লাটে আর্ট তৈরি করে।">Silky microfoam with glossy texture for crisp contrast and clean pours.</p>
+          </div>
+
+          <div class="focus-card">
+            <div class="focus-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M6 7l2 12h8l2-12M10 11h4"/></svg>
+            </div>
+            <h3 data-en="Café Flow" data-bn="ক্যাফে ফ্লো">Café Flow</h3>
+            <p data-en="Fast, organized bar service with consistent quality during rush hours." data-bn="রাশ আওয়ারেও দ্রুত, গোছানো এবং ধারাবাহিক মানসম্পন্ন বার সার্ভিস।">Fast, organized bar service with consistent quality during rush hours.</p>
           </div>
         </div>
       </div>
 
+      <aside class="facts">
+        <h3 data-en="Barista Facts" data-bn="বারিস্তা প্রোফাইল">Barista Facts</h3>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Name:</strong> Arman Sarwar (Barista Arman)</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Location:</strong> Doha, Qatar</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Experience:</strong> 5+ Years (Qatar & Saudi Arabia)</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Current:</strong> Blackout Specialty Coffee</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Brew Methods:</strong> Espresso, V60, Chemex, Kalita, Cold Brew</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Languages:</strong> English, Bengali</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS SECTION (Different Latte Art Image in Every Card)
+     ============================================================ -->
+<section class="section section--alt" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-en="Barista Skills" data-bn="বারিস্তা দক্ষতা">Barista Skills</span>
+      <h2 class="sec-title">Precision in <em>Every Pour</em></h2>
+      <p class="sec-sub" data-en="A complete specialty coffee skill set — from espresso calibration and free-pour latte art to manual brewing and bar quality control." data-bn="এসপ্রেসো ক্যালিব্রেশন ও ফ্রি-পোর লাটে আর্ট থেকে ম্যানুয়াল ব্রুয়িং এবং বার কোয়ালিটি কন্ট্রোল — সম্পূর্ণ স্পেশালিটি কফি দক্ষতা।">A complete specialty coffee skill set — from espresso calibration and free-pour latte art to manual brewing and bar quality control.</p>
     </div>
 
-    <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
-      <span class="cue-line" aria-hidden="true"></span>
-      <span data-i18n="hero.scroll">Scroll</span>
-    </a>
-  </section>
-
-  <!-- ===================== ABOUT ===================== -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-i18n="about.eyebrow">About</span>
-        <h2 class="sec-title">
-          <span data-i18n="about.title.a">The Craft Behind the</span>
-          <em data-i18n="about.title.b">Cup</em>
-        </h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p data-i18n="about.p1">I am Arman Sarwar, a specialty coffee barista based in Doha, Qatar, with more than five years of hands-on experience in the F&amp;B industry across Qatar and Saudi Arabia.</p>
-          <p data-i18n="about.p2">My work is built around consistency — from espresso extraction and calibration to milk texturing, latte art and manual brewing with V60, Chemex and Kalita.</p>
-          <p data-i18n="about.p3">I care about hospitality, a clean and organised bar, and the kind of customer service that makes people come back for the next cup.</p>
+    <div class="skills-grid">
+      <!-- Skill Card 1: latte-2.jpg -->
+      <article class="skill-card">
+        <img src="assets/images/assets/latte-2.jpg" alt="Latte art skill by Barista Arman" class="skill-card-img" loading="lazy">
+        <div class="skill-body">
+          <h3 data-en="Latte Art & Free Pour" data-bn="লাটে আর্ট ও ফ্রি পোর">Latte Art & Free Pour</h3>
+          <p data-en="Clean rosettas, multi-layer tulips, hearts, and swan pours with sharp contrast and steady pitcher control." data-bn="নিখুঁত রোজেটা, মাল্টি-লেয়ার টিউলিপ, হার্ট এবং সোয়ান পোর — ঝকঝকে কনট্রাস্ট ও স্থির পিচার কন্ট্রোলের সাথে।">Clean rosettas, multi-layer tulips, hearts, and swan pours with sharp contrast and steady pitcher control.</p>
         </div>
+      </article>
 
-        <aside class="facts reveal" style="--d:120ms">
-          <h3 data-i18n="about.facts.t">Quick Facts</h3>
-          <ul>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/>
-              </svg>
-              <span data-i18n="about.fact1">Based in Doha, Qatar</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/>
-              </svg>
-              <span data-i18n="about.fact2">5+ years of F&amp;B experience</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h10"/>
-              </svg>
-              <span data-i18n="about.fact3">Worked in Qatar and Saudi Arabia</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3.2l7 3v5.9c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6.2l7-3Z"/>
-              </svg>
-              <span data-i18n="about.fact4">Currently at Blackout Specialty Coffee</span>
-            </li>
-          </ul>
-        </aside>
-      </div>
-
-      <div class="focus-grid">
-        <div class="focus-card reveal">
-          <span class="focus-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="12" rx="5.2" ry="8" transform="rotate(35 12 12)"/>
-              <path d="M8.8 7.8c2.6 1.4 3.5 5 2.6 8.2"/>
-            </svg>
-          </span>
-          <h3 data-i18n="about.f1.t">Specialty Coffee</h3>
-          <p data-i18n="about.f1.d">Careful attention to beans, recipes and extraction.</p>
+      <!-- Skill Card 2: latte-3.jpg -->
+      <article class="skill-card">
+        <img src="assets/images/assets/latte-3.jpg" alt="Espresso extraction by Barista Arman" class="skill-card-img" loading="lazy">
+        <div class="skill-body">
+          <h3 data-en="Espresso Extraction" data-bn="এসপ্রেসো এক্সট্রাকশন">Espresso Extraction</h3>
+          <p data-en="Daily dial-in for dose, grind size, yield, and extraction time to lock in sweetness and balance." data-bn="প্রতিদিন ডোজ, গ্রাইন্ড সাইজ, ইল্ড ও এক্সট্রাকশন টাইম ক্যালিব্রেট করে মিষ্টি ও ব্যালান্সড স্বাদ নিশ্চিত করা।">Daily dial-in for dose, grind size, yield, and extraction time to lock in sweetness and balance.</p>
         </div>
+      </article>
 
-        <div class="focus-card reveal" style="--d:90ms">
-          <span class="focus-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="3.2"/>
-              <path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>
-            </svg>
-          </span>
-          <h3 data-i18n="about.f2.t">Hospitality</h3>
-          <p data-i18n="about.f2.d">Warm, professional and genuine service at the counter.</p>
+      <!-- Skill Card 3: latte-4.jpg -->
+      <article class="skill-card">
+        <img src="assets/images/assets/latte-4.jpg" alt="Milk texturing by Barista Arman" class="skill-card-img" loading="lazy">
+        <div class="skill-body">
+          <h3 data-en="Milk Texturing" data-bn="মিল্ক টেক্সচারিং">Milk Texturing</h3>
+          <p data-en="Perfect aeration and stretching for glossy, sweet microfoam that holds art and tastes velvety." data-bn="গ্লসি ও মিষ্টি মাইক্রোফোমের জন্য নিখুঁত অ্যারেশন ও স্ট্রেচিং, যা লাটে আর্ট ধরে রাখে এবং স্বাদে ভেলভেটি।">Perfect aeration and stretching for glossy, sweet microfoam that holds art and tastes velvety.</p>
         </div>
+      </article>
 
-        <div class="focus-card reveal" style="--d:180ms">
-          <span class="focus-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 9a7 7 0 0 1 12-3"/><path d="M17 3.5V6h-2.5"/>
-              <path d="M19 15a7 7 0 0 1-12 3"/><path d="M7 20.5V18h2.5"/>
-            </svg>
-          </span>
-          <h3 data-i18n="about.f3.t">Consistency</h3>
-          <p data-i18n="about.f3.d">The same quality in every cup, on every shift.</p>
+      <!-- Skill Card 4: latte-5.jpg -->
+      <article class="skill-card">
+        <img src="assets/images/assets/latte-5.jpg" alt="Manual brewing by Barista Arman" class="skill-card-img" loading="lazy">
+        <div class="skill-body">
+          <h3 data-en="Manual Brewing (V60 / Chemex / Kalita)" data-bn="ম্যানুয়াল ব্রুয়িং (V60 / Chemex / Kalita)">Manual Brewing (V60 / Chemex / Kalita)</h3>
+          <p data-en="Balanced pour-over recipes with controlled bloom, pulse pours, and clean flavor clarity." data-bn="নিয়ন্ত্রিত ব্লুম, পালস পোর ও পরিচ্ছন্ন ফ্লেভার ক্ল্যারিটির সাথে ব্যালান্সড পোর-ওভার রেসিপি।">Balanced pour-over recipes with controlled bloom, pulse pours, and clean flavor clarity.</p>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <!-- ===================== SKILLS ===================== -->
-  <section class="section section--alt" id="skills">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-i18n="skills.eyebrow">Skills</span>
-        <h2 class="sec-title">
-          <span data-i18n="skills.title.a">Professional</span>
-          <em data-i18n="skills.title.b">Skills</em>
-        </h2>
-        <p class="sec-sub" data-i18n="skills.sub">Everyday barista craft, from espresso to manual brewing.</p>
-      </div>
-
-      <div class="skills-grid">
-
-        <article class="skill-card reveal">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 8h12v5.5a4.5 4.5 0 0 1-4.5 4.5h-3A4.5 4.5 0 0 1 5 13.5V8Z"/>
-              <path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17"/>
-              <path d="M8.5 3.5v2M12 3v2.5"/><path d="M4 21h14"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.1.t">Espresso Extraction</h3>
-          <p data-i18n="skill.1.d">Consistent shots with controlled extraction.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:60ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 17a8 8 0 1 1 15 0"/>
-              <path d="M12 17l4.2-5.2"/>
-              <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/>
-              <path d="M4 20h16"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.2.t">Espresso Calibration</h3>
-          <p data-i18n="skill.2.d">Adjusting grind, dose and yield for steady quality.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:120ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 9h11v4.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/>
-              <path d="M16 10.5h1.6a2.3 2.3 0 0 1 0 4.6H16"/>
-              <path d="M10.5 12.2c.8-1.1 2.2-.6 2.2.5 0 1-1.4 2-2.2 2.6-.8-.6-2.2-1.6-2.2-2.6 0-1.1 1.4-1.6 2.2-.5Z"/>
-              <path d="M6 20.2h10"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.3.t">Latte Art</h3>
-          <p data-i18n="skill.3.d">Clean, balanced patterns poured with a steady hand.</p>
-        </article>
-
-        <article class="skill-card reveal">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 7h7v8.5a2.5 2.5 0 0 1-2.5 2.5h-2A2.5 2.5 0 0 1 8 15.5V7Z"/>
-              <path d="M15 9h2a1.8 1.8 0 0 1 0 3.6h-1.6"/>
-              <path d="M11 2.6c.8 1 .8 2 0 3M14 3.6c.8 1 .8 2 0 3"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.4.t">Milk Texturing</h3>
-          <p data-i18n="skill.4.d">Silky microfoam steamed to the right temperature.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:60ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="12" rx="5.2" ry="8" transform="rotate(35 12 12)"/>
-              <path d="M8.8 7.8c2.6 1.4 3.5 5 2.6 8.2"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.5.t">Specialty Coffee</h3>
-          <p data-i18n="skill.5.d">Working with specialty beans, origins and flavour profiles.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:120ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 5h15l-6 10.5h-3L4.5 5Z"/>
-              <path d="M9.5 15.5h5l.5 3h-6l.5-3Z"/>
-              <path d="M12 18.5v2.5"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.6.t">V60 Brewing</h3>
-          <p data-i18n="skill.6.d">Slow, controlled pour-over for a clean, bright cup.</p>
-        </article>
-
-        <article class="skill-card reveal">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 3.5h8l-3.4 8.5L16 20.5H8l3.4-8.5L8 3.5Z"/>
-              <path d="M10 6.5h4"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.7.t">Chemex Brewing</h3>
-          <p data-i18n="skill.7.d">Filtered, patient brewing for a clean-bodied cup.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:60ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 6h14l-2.6 11H7.6L5 6Z"/>
-              <path d="M6.6 9.4h10.8"/>
-              <path d="M10 20.5h4"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.8.t">Kalita Brewing</h3>
-          <p data-i18n="skill.8.d">Even, steady extraction on a flat-bottom dripper.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:120ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 3h6v3l1.5 3v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9L9 6V3Z"/>
-              <path d="M9 12.5h6"/><path d="M12 15.5v2"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.9.t">Cold Brew</h3>
-          <p data-i18n="skill.9.d">Smooth, mellow coffee brewed slowly in cold water.</p>
-        </article>
-
-        <article class="skill-card reveal">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6.5 5h11l-1.4 14h-8.2L6.5 5Z"/>
-              <path d="M7.2 10.5h9.6"/>
-              <path d="M12 5V2.5"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.10.t">Beverage Preparation</h3>
-          <p data-i18n="skill.10.d">Coffee and other drinks built to the correct recipe.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:60ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="4.5" width="14" height="16" rx="2"/>
-              <path d="M9 4.5h6v2.6H9z"/>
-              <path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.11.t">Recipe Standardization</h3>
-          <p data-i18n="skill.11.d">One recipe and one taste across the bar.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:120ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="6"/>
-              <path d="M15.5 15.5L20 20"/>
-              <path d="M8.8 11.2l1.6 1.6 2.6-2.8"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.12.t">Coffee Quality Control</h3>
-          <p data-i18n="skill.12.d">Checking quality before every drink leaves the bar.</p>
-        </article>
-
-        <article class="skill-card reveal">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="3.2"/>
-              <path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.13.t">Customer Service</h3>
-          <p data-i18n="skill.13.d">Warm, fast and professional service at the counter.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:60ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 9a7 7 0 0 1 12-3"/><path d="M17 3.5V6h-2.5"/>
-              <path d="M19 15a7 7 0 0 1-12 3"/><path d="M7 20.5V18h2.5"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.14.t">Café Workflow</h3>
-          <p data-i18n="skill.14.d">Organised, efficient work behind a busy bar.</p>
-        </article>
-
-        <article class="skill-card reveal" style="--d:120ms">
-          <span class="skill-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 8h6v11a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19V8Z"/>
-              <path d="M10.5 8V5.5h3V8"/>
-              <path d="M11 3h2"/>
-              <path d="M15.5 10.5h1.8M15.5 13.5h1.8"/>
-            </svg>
-          </span>
-          <h3 data-i18n="skill.15.t">Equipment Cleaning and Maintenance</h3>
-          <p data-i18n="skill.15.d">Keeping machines and tools clean and well maintained.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== EXPERIENCE ===================== -->
-  <section class="section" id="experience">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-i18n="exp.eyebrow">Experience</span>
-        <h2 class="sec-title">
-          <span data-i18n="exp.title.a">Career</span>
-          <em data-i18n="exp.title.b">Experience</em>
-        </h2>
-        <p class="sec-sub" data-i18n="exp.sub">Five years of coffee and F&amp;B work across Qatar and Saudi Arabia.</p>
-      </div>
-
-      <div class="timeline">
-        <div class="tl-line" aria-hidden="true"></div>
-
-        <article class="tl-item reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-date" data-i18n="exp.1.date">September 2026 – Present</span>
-            <h3 class="tl-company">Blackout Specialty Coffee</h3>
-            <p class="tl-role" data-i18n="exp.1.role">Barista</p>
-            <p class="tl-loc" data-i18n="exp.1.loc">Doha, Qatar</p>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--d:80ms">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-date" data-i18n="exp.2.date">2026</span>
-            <h3 class="tl-company">Cup and Go Coffee</h3>
-            <p class="tl-role" data-i18n="exp.2.role">Barista &amp; Training Coordinator</p>
-            <p class="tl-loc" data-i18n="exp.2.loc">Qatar</p>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--d:160ms">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-date" data-i18n="exp.3.date">2025 – 2026</span>
-            <h3 class="tl-company">AT Cafe</h3>
-            <p class="tl-loc" data-i18n="exp.3.loc">Qatar</p>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--d:240ms">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-date" data-i18n="exp.4.date">2022 – 2025</span>
-            <h3 class="tl-company">Mizan Store</h3>
-            <p class="tl-loc" data-i18n="exp.4.loc">Qatar</p>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--d:320ms">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-date" data-i18n="exp.5.date">2018 – 2022</span>
-            <h3 class="tl-company">Kooz Alqahwah</h3>
-            <p class="tl-role" data-i18n="exp.5.role">Barista &amp; Cashier</p>
-            <p class="tl-loc" data-i18n="exp.5.loc">Saudi Arabia</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO ===================== -->
-  <section class="section section--alt" id="portfolio">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-i18n="pf.eyebrow">Portfolio</span>
-        <h2 class="sec-title">
-          <span data-i18n="pf.title.a">Coffee</span>
-          <em data-i18n="pf.title.b">Portfolio</em>
-        </h2>
-        <p class="sec-sub" data-i18n="pf.sub">Selected work — latte art, espresso, milk texturing and manual brewing.</p>
-      </div>
-
-      <div class="pf-filters reveal" role="group" aria-label="Portfolio categories">
-        <button class="pf-filter is-active" type="button" data-filter="all" data-i18n="pf.all" aria-pressed="true">All</button>
-        <button class="pf-filter" type="button" data-filter="latte-art" data-i18n="pf.latte" aria-pressed="false">Latte Art</button>
-        <button class="pf-filter" type="button" data-filter="espresso" data-i18n="pf.espresso" aria-pressed="false">Espresso</button>
-        <button class="pf-filter" type="button" data-filter="milk" data-i18n="pf.milk" aria-pressed="false">Milk Texturing</button>
-        <button class="pf-filter" type="button" data-filter="manual" data-i18n="pf.manual" aria-pressed="false">Manual Brewing</button>
-        <button class="pf-filter" type="button" data-filter="photography" data-i18n="pf.photography" aria-pressed="false">Coffee Photography</button>
-      </div>
-
-      <div class="pf-grid" id="pfGrid"></div>
-      <p class="pf-empty" id="pfEmpty" hidden data-i18n="pf.empty">No items in this category yet.</p>
-    </div>
-  </section>
-
-  <!-- ===================== CERTIFICATES ===================== -->
-  <section class="section" id="certificates" hidden>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow" data-i18n="cert.eyebrow">Certificates</span>
-        <h2 class="sec-title" data-i18n="cert.title">Certificates</h2>
-        <p class="sec-sub" data-i18n="cert.sub">Verified professional certificates.</p>
-      </div>
-      <div class="cert-grid" id="certGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================== CONTACT ===================== -->
-  <section class="section" id="contact">
-    <div class="wrap">
-      <div class="contact-panel reveal">
-        <span class="eyebrow" data-i18n="contact.eyebrow">Contact</span>
-        <h2>
-          <span data-i18n="contact.title.a">Let's Work</span>
-          <em data-i18n="contact.title.b">Together</em>
-        </h2>
-        <p class="sec-sub" data-i18n="contact.sub">Available in Doha, Qatar for job opportunities and professional collaborations.</p>
-
-        <div class="contact-actions">
-          <a class="btn btn-wa" href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20have%20a%20job%20opportunity%20I%20would%20like%20to%20discuss%20with%20you." target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
-            </svg>
-            <span data-i18n="contact.job">Job Opportunity</span>
-          </a>
-
-          <a class="btn btn-ghost" href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20discuss%20a%20professional%20collaboration." target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 7h16v11H4z"/><path d="M4 9l8 5 8-5"/>
-            </svg>
-            <span data-i18n="contact.collab">Collaboration</span>
-          </a>
-
-          <a class="btn btn-ghost" href="mailto:armansarwar2024@gmail.com?subject=Job%20Opportunity%20for%20Arman%20Sarwar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/>
-            </svg>
-            <span data-i18n="contact.email">Email</span>
-          </a>
-
-          <button class="btn btn-ghost" id="copyEmail" type="button" aria-label="Copy email address to clipboard">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="1.5"/>
-              <path d="M15 5.5A2 2 0 0 0 13 4H6a2 2 0 0 0-2 2v7a2 2 0 0 0 1.5 1.9"/>
-            </svg>
-            <span data-i18n="contact.copy">Copy Email</span>
-          </button>
-
-          <a class="btn btn-gold" href="cv.pdf" download data-cv-link>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>
-            </svg>
-            <span data-i18n="contact.cv">Download CV</span>
-          </a>
+      <!-- Skill Card 5: latte-6.jpg -->
+      <article class="skill-card">
+        <img src="assets/images/assets/latte-6.jpg" alt="Cold brew and beverages by Barista Arman" class="skill-card-img" loading="lazy">
+        <div class="skill-body">
+          <h3 data-en="Cold Brew & Cold Drinks" data-bn="কোল্ড ব্রু ও কোল্ড ড্রিংকস">Cold Brew & Cold Drinks</h3>
+          <p data-en="Consistent cold brew ratios, iced espresso drinks, and refreshing signature café beverages." data-bn="ধারাবাহিক কোল্ড ব্রু রেশিও, আইসড এসপ্রেসো ড্রিংকস এবং রিফ্রেশিং সিগনেচার ক্যাফে বেভারেজ।">Consistent cold brew ratios, iced espresso drinks, and refreshing signature café beverages.</p>
         </div>
+      </article>
 
-        <div class="contact-info">
-          <span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/>
-            </svg>
-            <span data-i18n="contact.loc">Doha, Qatar</span>
-          </span>
-          <a href="tel:+97474044370">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6.5 3.5h3l1.4 3.8-1.9 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-1.9 3.8 1.4v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/>
-            </svg>
-            <span>+974 7404 4370</span>
-          </a>
-          <a href="mailto:armansarwar2024@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/>
-            </svg>
-            <span>armansarwar2024@gmail.com</span>
-          </a>
-          <a id="liLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <path d="M7.5 10v7M7.5 7v.01M11.5 17v-4a2.2 2.2 0 0 1 4.4 0v4"/>
-            </svg>
-            <span data-i18n="contact.linkedin">LinkedIn</span>
-          </a>
+      <!-- Skill Card 6: latte-7.jpg -->
+      <article class="skill-card">
+        <img src="assets/images/assets/latte-7.jpg" alt="Quality control and bar workflow by Barista Arman" class="skill-card-img" loading="lazy">
+        <div class="skill-body">
+          <h3 data-en="Quality Control & Bar Workflow" data-bn="কোয়ালিটি কন্ট্রোল ও বার ওয়ার্কফ্লো">Quality Control & Bar Workflow</h3>
+          <p data-en="Equipment calibration, cleaning routines, recipe standardization, and smooth high-volume service." data-bn="ইকুইপমেন্ট ক্যালিব্রেশন, ক্লিনিং রুটিন, রেসিপি স্ট্যান্ডার্ডাইজেশন এবং হাই-ভলিউম সার্ভিস ম্যানেজমেন্ট।">Equipment calibration, cleaning routines, recipe standardization, and smooth high-volume service.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE SECTION
+     ============================================================ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-en="Career Journey" data-bn="ক্যারিয়ার জার্নি">Career Journey</span>
+      <h2 class="sec-title">Professional <em>Experience</em></h2>
+      <p class="sec-sub" data-en="5+ years of specialty coffee experience across Qatar and Saudi Arabia." data-bn="কাতার ও সৌদি আরবে ৫ বছরের বেশি স্পেশালিটি কফি অভিজ্ঞতা।">5+ years of specialty coffee experience across Qatar and Saudi Arabia.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Present · Doha, Qatar</div>
+        <h3 class="tl-role">Barista</h3>
+        <div class="tl-company">Blackout Specialty Coffee</div>
+        <p class="tl-desc">Running daily bar operations, espresso calibration, free-pour latte art, manual brews, and maintaining recipe quality during peak service.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Previous Experience · Qatar</div>
+        <h3 class="tl-role">Specialty Coffee Barista</h3>
+        <div class="tl-company">Café & Hospitality Sector — Qatar</div>
+        <p class="tl-desc">Delivered consistent espresso extraction, milk texturing, cold brew preparation, and warm customer service in high-volume café environments.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Previous Experience · Saudi Arabia</div>
+        <h3 class="tl-role">Barista & F&B Crew</h3>
+        <div class="tl-company">Hospitality & Coffee Operations — Saudi Arabia</div>
+        <p class="tl-desc">Built strong bar fundamentals, beverage preparation standards, hygiene compliance, and equipment maintenance routines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO SECTION (Different Latte Art Pictures: latte-8 to 13)
+     ============================================================ -->
+<section class="section section--alt" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-en="Coffee Portfolio" data-bn="কফি পোর্টফোলিও">Coffee Portfolio</span>
+      <h2 class="sec-title">Latte Art <em>Gallery</em></h2>
+      <p class="sec-sub" data-en="Selected pours and coffee moments crafted by Barista Arman." data-bn="বারিস্তা আরমানের তৈরি নির্বাচিত লাটে আর্ট ও কফি মুহূর্ত।">Selected pours and coffee moments crafted by Barista Arman.</p>
+    </div>
+
+    <div class="pf-grid">
+      <figure class="pf-card">
+        <img src="assets/images/assets/latte-8.jpg" alt="Signature Rosetta Latte Art" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Signature Rosetta</div>
+          <div class="pf-tag">Free Pour · Hot Latte</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card">
+        <img src="assets/images/assets/latte-9.jpg" alt="Layered Tulip Latte Art" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Layered Tulip</div>
+          <div class="pf-tag">Microfoam Contrast</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card">
+        <img src="assets/images/assets/latte-10.jpg" alt="Classic Heart Latte Art" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Classic Heart</div>
+          <div class="pf-tag">Espresso & Velvet Milk</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card">
+        <img src="assets/images/assets/latte-11.jpg" alt="Espresso Crema Shot" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Espresso Crema</div>
+          <div class="pf-tag">Calibrated Extraction</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card">
+        <img src="assets/images/assets/latte-12.jpg" alt="Swan Latte Art" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Swan Pour</div>
+          <div class="pf-tag">Advanced Free Pour</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card">
+        <img src="assets/images/assets/latte-13.jpg" alt="Specialty Coffee Pour" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Barista Craft</div>
+          <div class="pf-tag">Daily Specialty Pour</div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RECRUITER PROFILE SECTION
+     ============================================================ -->
+<section class="section" id="recruiter">
+  <div class="wrap">
+    <div class="recruiter-sheet">
+      <h2>Recruiter Summary — Arman Sarwar</h2>
+      <div class="recruiter-grid">
+        <div class="recruiter-item">
+          <span>Role</span>
+          <strong>Specialty Coffee Barista</strong>
+        </div>
+        <div class="recruiter-item">
+          <span>Location</span>
+          <strong>Doha, Qatar</strong>
+        </div>
+        <div class="recruiter-item">
+          <span>Experience</span>
+          <strong>5+ Years F&B (Qatar & KSA)</strong>
+        </div>
+        <div class="recruiter-item">
+          <span>Current Employer</span>
+          <strong>Blackout Specialty Coffee</strong>
+        </div>
+        <div class="recruiter-item">
+          <span>Email</span>
+          <strong>armansarwar2024@gmail.com</strong>
+        </div>
+        <div class="recruiter-item">
+          <span>Phone / WhatsApp</span>
+          <strong>+974 7404 4370</strong>
         </div>
       </div>
+      <p style="color:var(--ivory-60);font-size:.88rem;line-height:1.8">
+        Skilled in espresso extraction, espresso calibration, latte art, milk texturing, V60, Chemex, Kalita, cold brew, recipe standardization, quality control, and high-volume café workflow.
+      </p>
+      <div class="recruiter-actions">
+        <a class="btn btn-gold" href="cv.pdf" target="_blank" rel="noopener">Download / View CV</a>
+        <a class="btn btn-ghost" href="mailto:armansarwar2024@gmail.com">Email Arman</a>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-</main>
+<!-- ============================================================
+     CONTACT SECTION
+     ============================================================ -->
+<section class="section section--alt" id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <span class="eyebrow">Let’s Connect</span>
+      <h2>Open to Café & Barista Opportunities</h2>
+      <p>Based in Doha, Qatar. Reach out via WhatsApp or email for barista roles, collaborations, or coffee conversations.</p>
+      <div class="contact-btns">
+        <a class="btn btn-gold" href="mailto:armansarwar2024@gmail.com">armansarwar2024@gmail.com</a>
+        <a class="btn btn-wa" href="https://wa.me/97474044370" target="_blank" rel="noopener">WhatsApp: +974 7404 4370</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- ===================== FOOTER ===================== -->
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
 <footer class="footer">
-  <svg class="footer-mark" aria-hidden="true"><use href="#ba-mark"></use></svg>
-  <p class="footer-name">Arman Sarwar</p>
-  <p class="footer-role" data-i18n="hero.role">Specialty Coffee Barista</p>
-  <p class="footer-tag" data-i18n="footer.tagline">Crafting Coffee. Creating Experiences.</p>
-  <p class="footer-copy" data-i18n="footer.rights">© 2026 Arman Sarwar. All rights reserved.</p>
+  <div class="wrap">
+    © <span id="year"></span> <strong>Arman Sarwar — Barista Arman</strong> · Doha, Qatar · Crafting Coffee. Creating Experiences.
+  </div>
 </footer>
 
-<!-- ===================== FLOATING WHATSAPP ===================== -->
-<a class="fab-wa" href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20would%20like%20to%20get%20in%20touch%20about%20your%20specialty%20coffee%20work." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-3.3-.69-2.78-1.1-4.55-3.94-4.69-4.12-.13-.18-1.12-1.5-1.12-2.85 0-1.36.71-2.02.96-2.3.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.47.24.57.8 1.98.87 2.12.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.17.27.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.18.71-.82.9-1.1.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.35Z"/>
-  </svg>
-</a>
-
-<!-- ===================== BACK TO TOP ===================== -->
-<button class="back-top" id="backTop" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 19V5M6 11l6-6 6 6"/>
-  </svg>
-</button>
-
-<!-- ===================== LIGHTBOX ===================== -->
-<div class="lightbox" id="lightbox" hidden>
-  <div class="lb-backdrop" data-lb-close></div>
-  <button class="lb-close" type="button" data-lb-close aria-label="Close preview">×</button>
-  <div class="lb-content" role="dialog" aria-modal="true" aria-label="Media preview">
-    <div class="lb-media" id="lbMedia"></div>
-    <div class="lb-caption">
-      <span id="lbTitle"></span>
-      <span id="lbCat"></span>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== RECRUITER MODAL ===================== -->
-<div class="recruiter" id="recruiter" hidden>
-  <div class="recruiter-backdrop" data-rec-close></div>
-  <div class="recruiter-sheet" role="dialog" aria-modal="true" aria-labelledby="recTitle">
-
-    <div class="rec-head">
-      <svg class="rec-mark" aria-hidden="true"><use href="#ba-mark"></use></svg>
-      <div>
-        <h2 id="recTitle" data-i18n="rec.title">Recruiter Profile</h2>
-        <p>
-          <span>Arman Sarwar</span> ·
-          <span data-i18n="hero.role">Specialty Coffee Barista</span> ·
-          <span data-i18n="hero.location">Doha, Qatar</span>
-        </p>
-      </div>
-      <button class="rec-close" type="button" data-rec-close aria-label="Close recruiter profile">×</button>
-    </div>
-
-    <section class="rec-sec">
-      <h3 data-i18n="rec.summary.t">Professional Summary</h3>
-      <p data-i18n="rec.summary.p">Specialty coffee barista based in Doha, Qatar with 5+ years of F&amp;B experience across Qatar and Saudi Arabia. Skilled in espresso extraction and calibration, milk texturing, latte art, manual brewing, recipe standardization and beverage quality control.</p>
-    </section>
-
-    <section class="rec-sec">
-      <h3 data-i18n="rec.exp.t">Career Experience</h3>
-      <ul class="rec-exp">
-        <li>
-          <strong>Blackout Specialty Coffee</strong>
-          <span class="rec-role" data-i18n="exp.1.role">Barista</span>
-          <span class="rec-meta"><span data-i18n="exp.1.loc">Doha, Qatar</span> · <span data-i18n="exp.1.date">September 2026 – Present</span></span>
-        </li>
-        <li>
-          <strong>Cup and Go Coffee</strong>
-          <span class="rec-role" data-i18n="exp.2.role">Barista &amp; Training Coordinator</span>
-          <span class="rec-meta"><span data-i18n="exp.2.loc">Qatar</span> · <span data-i18n="exp.2.date">2026</span></span>
-        </li>
-        <li>
-          <strong>AT Cafe</strong>
-          <span class="rec-meta"><span data-i18n="exp.3.loc">Qatar</span> · <span data-i18n="exp.3.date">2025 – 2026</span></span>
-        </li>
-        <li>
-          <strong>Mizan Store</strong>
-          <span class="rec-meta"><span data-i18n="exp.4.loc">Qatar</span> · <span data-i18n="exp.4.date">2022 – 2025</span></span>
-        </li>
-        <li>
-          <strong>Kooz Alqahwah</strong>
-          <span class="rec-role" data-i18n="exp.5.role">Barista &amp; Cashier</span>
-          <span class="rec-meta"><span data-i18n="exp.5.loc">Saudi Arabia</span> · <span data-i18n="exp.5.date">2018 – 2022</span></span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="rec-sec">
-      <h3 data-i18n="rec.skills.t">Key Skills</h3>
-      <div class="chips">
-        <span class="chip" data-i18n="skill.1.t">Espresso Extraction</span>
-        <span class="chip" data-i18n="skill.2.t">Espresso Calibration</span>
-        <span class="chip" data-i18n="skill.3.t">Latte Art</span>
-        <span class="chip" data-i18n="skill.4.t">Milk Texturing</span>
-        <span class="chip" data-i18n="skill.5.t">Specialty Coffee</span>
-        <span class="chip" data-i18n="skill.6.t">V60 Brewing</span>
-        <span class="chip" data-i18n="skill.7.t">Chemex Brewing</span>
-        <span class="chip" data-i18n="skill.8.t">Kalita Brewing</span>
-        <span class="chip" data-i18n="skill.9.t">Cold Brew</span>
-        <span class="chip" data-i18n="skill.10.t">Beverage Preparation</span>
-        <span class="chip" data-i18n="skill.11.t">Recipe Standardization</span>
-        <span class="chip" data-i18n="skill.12.t">Coffee Quality Control</span>
-        <span class="chip" data-i18n="skill.13.t">Customer Service</span>
-        <span class="chip" data-i18n="skill.14.t">Café Workflow</span>
-        <span class="chip" data-i18n="skill.15.t">Equipment Cleaning and Maintenance</span>
-      </div>
-    </section>
-
-    <section class="rec-sec">
-      <h3 data-i18n="rec.langs.t">Languages</h3>
-      <div class="chips">
-        <span class="chip" data-i18n="rec.lang.1">English</span>
-        <span class="chip" data-i18n="rec.lang.2">Bengali</span>
-      </div>
-    </section>
-
-    <section class="rec-sec">
-      <h3 data-i18n="rec.contact.t">Contact</h3>
-      <div class="rec-contact">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/>
-          </svg>
-          <span data-i18n="contact.loc">Doha, Qatar</span>
-        </span>
-        <a href="tel:+97474044370">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6.5 3.5h3l1.4 3.8-1.9 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-1.9 3.8 1.4v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/>
-          </svg>
-          <span>+974 7404 4370</span>
-        </a>
-        <a href="mailto:armansarwar2024@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/>
-          </svg>
-          <span>armansarwar2024@gmail.com</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="rec-actions">
-      <a class="btn btn-gold" href="cv.pdf" download data-cv-link>
-        <span data-i18n="rec.cv">Download CV</span>
-      </a>
-      <button class="btn btn-ghost" id="printBtn" type="button">
-        <span data-i18n="rec.print">Print Profile</span>
-      </button>
-      <a class="btn btn-wa" href="https://wa.me/97474044370?text=Hello%20Arman%2C%20I%20have%20a%20job%20opportunity%20I%20would%20like%20to%20discuss%20with%20you." target="_blank" rel="noopener noreferrer">
-        <span data-i18n="hero.whatsapp">WhatsApp</span>
-      </a>
-      <a class="btn btn-ghost" href="mailto:armansarwar2024@gmail.com?subject=Job%20Opportunity%20for%20Arman%20Sarwar">
-        <span data-i18n="contact.email">Email</span>
-      </a>
-    </div>
-
-  </div>
-</div>
-
-<!-- ===================== TOAST ===================== -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
 <script>
-(function () {
-  'use strict';
+(function(){
+  "use strict";
 
-  var doc = document, body = doc.body;
-  doc.documentElement.classList.add('js');
+  /* 1. 2-SECOND LATTE ART INTRO */
+  var intro = document.getElementById("latte-intro");
+  if (intro) {
+    var dismissed = false;
 
-  function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
-  function on(el, ev, fn, opts) { if (el) el.addEventListener(ev, fn, opts || false); }
-
-  /* ============================================================
-     CONFIG
-     ============================================================ */
-  var CONFIG = {
-    cvPath: 'cv.pdf',
-    linkedin: '', /* paste full LinkedIn URL here to show the button */
-    email: 'armansarwar2024@gmail.com'
-  };
-
-  /* ============================================================
-     I18N
-     ============================================================ */
-  var I18N = {
-    en: {
-      'nav.home': 'Home',
-      'nav.about': 'About',
-      'nav.skills': 'Skills',
-      'nav.experience': 'Experience',
-      'nav.portfolio': 'Portfolio',
-      'nav.certificates': 'Certificates',
-      'nav.contact': 'Contact',
-      'nav.recruiters': 'For Recruiters',
-
-      'hero.eyebrow': 'Barista Arman',
-      'hero.role': 'Specialty Coffee Barista',
-      'hero.tagline': 'Crafting Coffee. Creating Experiences.',
-      'hero.location': 'Doha, Qatar',
-      'hero.exp': '5+ Years in F&B',
-      'hero.downloadCV': 'Download CV',
-      'hero.whatsapp': 'WhatsApp',
-      'hero.explore': 'Explore Portfolio',
-      'hero.badge': '5+ Yrs F&B',
-      'hero.scroll': 'Scroll',
-
-      'about.eyebrow': 'About',
-      'about.title.a': 'The Craft Behind the',
-      'about.title.b': 'Cup',
-      'about.p1': 'I am Arman Sarwar, a specialty coffee barista based in Doha, Qatar, with more than five years of hands-on experience in the F&B industry across Qatar and Saudi Arabia.',
-      'about.p2': 'My work is built around consistency — from espresso extraction and calibration to milk texturing, latte art and manual brewing with V60, Chemex and Kalita.',
-      'about.p3': 'I care about hospitality, a clean and organised bar, and the kind of customer service that makes people come back for the next cup.',
-      'about.f1.t': 'Specialty Coffee',
-      'about.f1.d': 'Careful attention to beans, recipes and extraction.',
-      'about.f2.t': 'Hospitality',
-      'about.f2.d': 'Warm, professional and genuine service at the counter.',
-      'about.f3.t': 'Consistency',
-      'about.f3.d': 'The same quality in every cup, on every shift.',
-      'about.facts.t': 'Quick Facts',
-      'about.fact1': 'Based in Doha, Qatar',
-      'about.fact2': '5+ years of F&B experience',
-      'about.fact3': 'Worked in Qatar and Saudi Arabia',
-      'about.fact4': 'Currently at Blackout Specialty Coffee',
-
-      'skills.eyebrow': 'Skills',
-      'skills.title.a': 'Professional',
-      'skills.title.b': 'Skills',
-      'skills.sub': 'Everyday barista craft, from espresso to manual brewing.',
-
-      'skill.1.t': 'Espresso Extraction',
-      'skill.1.d': 'Consistent shots with controlled extraction.',
-      'skill.2.t': 'Espresso Calibration',
-      'skill.2.d': 'Adjusting grind, dose and yield for steady quality.',
-      'skill.3.t': 'Latte Art',
-      'skill.3.d': 'Clean, balanced patterns poured with a steady hand.',
-      'skill.4.t': 'Milk Texturing',
-      'skill.4.d': 'Silky microfoam steamed to the right temperature.',
-      'skill.5.t': 'Specialty Coffee',
-      'skill.5.d': 'Working with specialty beans, origins and flavour profiles.',
-      'skill.6.t': 'V60 Brewing',
-      'skill.6.d': 'Slow, controlled pour-over for a clean, bright cup.',
-      'skill.7.t': 'Chemex Brewing',
-      'skill.7.d': 'Filtered, patient brewing for a clean-bodied cup.',
-      'skill.8.t': 'Kalita Brewing',
-      'skill.8.d': 'Even, steady extraction on a flat-bottom dripper.',
-      'skill.9.t': 'Cold Brew',
-      'skill.9.d': 'Smooth, mellow coffee brewed slowly in cold water.',
-      'skill.10.t': 'Beverage Preparation',
-      'skill.10.d': 'Coffee and other drinks built to the correct recipe.',
-      'skill.11.t': 'Recipe Standardization',
-      'skill.11.d': 'One recipe and one taste across the bar.',
-      'skill.12.t': 'Coffee Quality Control',
-      'skill.12.d': 'Checking quality before every drink leaves the bar.',
-      'skill.13.t': 'Customer Service',
-      'skill.13.d': 'Warm, fast and professional service at the counter.',
-      'skill.14.t': 'Café Workflow',
-      'skill.14.d': 'Organised, efficient work behind a busy bar.',
-      'skill.15.t': 'Equipment Cleaning and Maintenance',
-      'skill.15.d': 'Keeping machines and tools clean and well maintained.',
-
-      'exp.eyebrow': 'Experience',
-      'exp.title.a': 'Career',
-      'exp.title.b': 'Experience',
-      'exp.sub': 'Five years of coffee and F&B work across Qatar and Saudi Arabia.',
-      'exp.1.date': 'September 2026 – Present',
-      'exp.1.role': 'Barista',
-      'exp.1.loc': 'Doha, Qatar',
-      'exp.2.date': '2026',
-      'exp.2.role': 'Barista & Training Coordinator',
-      'exp.2.loc': 'Qatar',
-      'exp.3.date': '2025 – 2026',
-      'exp.3.loc': 'Qatar',
-      'exp.4.date': '2022 – 2025',
-      'exp.4.loc': 'Qatar',
-      'exp.5.date': '2018 – 2022',
-      'exp.5.role': 'Barista & Cashier',
-      'exp.5.loc': 'Saudi Arabia',
-
-      'pf.eyebrow': 'Portfolio',
-      'pf.title.a': 'Coffee',
-      'pf.title.b': 'Portfolio',
-      'pf.sub': 'Selected work — latte art, espresso, milk texturing and manual brewing.',
-      'pf.all': 'All',
-      'pf.latte': 'Latte Art',
-      'pf.espresso': 'Espresso',
-      'pf.milk': 'Milk Texturing',
-      'pf.manual': 'Manual Brewing',
-      'pf.photography': 'Coffee Photography',
-      'pf.empty': 'No items in this category yet.',
-      'pf.missing': 'Media not available yet.',
-      'pf.close': 'Close',
-
-      'cert.eyebrow': 'Certificates',
-      'cert.title': 'Certificates',
-      'cert.sub': 'Verified professional certificates.',
-
-      'rec.title': 'Recruiter Profile',
-      'rec.summary.t': 'Professional Summary',
-      'rec.summary.p': 'Specialty coffee barista based in Doha, Qatar with 5+ years of F&B experience across Qatar and Saudi Arabia. Skilled in espresso extraction and calibration, milk texturing, latte art, manual brewing, recipe standardization and beverage quality control.',
-      'rec.exp.t': 'Career Experience',
-      'rec.skills.t': 'Key Skills',
-      'rec.langs.t': 'Languages',
-      'rec.lang.1': 'English',
-      'rec.lang.2': 'Bengali',
-      'rec.contact.t': 'Contact',
-      'rec.cv': 'Download CV',
-      'rec.print': 'Print Profile',
-      'rec.close': 'Close',
-
-      'contact.eyebrow': 'Contact',
-      'contact.title.a': "Let's Work",
-      'contact.title.b': 'Together',
-      'contact.sub': 'Available in Doha, Qatar for job opportunities and professional collaborations.',
-      'contact.job': 'Job Opportunity',
-      'contact.collab': 'Collaboration',
-      'contact.email': 'Email',
-      'contact.copy': 'Copy Email',
-      'contact.cv': 'Download CV',
-      'contact.wa': 'WhatsApp',
-      'contact.loc': 'Doha, Qatar',
-      'contact.linkedin': 'LinkedIn',
-
-      'footer.tagline': 'Crafting Coffee. Creating Experiences.',
-      'footer.rights': '© 2026 Arman Sarwar. All rights reserved.',
-
-      'toast.copied': 'Email copied to clipboard',
-      'toast.cvMissing': 'CV not uploaded yet (cv.pdf)'
-    },
-
-    bn: {
-      'nav.home': 'হোম',
-      'nav.about': 'পরিচিতি',
-      'nav.skills': 'দক্ষতা',
-      'nav.experience': 'অভিজ্ঞতা',
-      'nav.portfolio': 'পোর্টফোলিও',
-      'nav.certificates': 'সার্টিফিকেট',
-      'nav.contact': 'যোগাযোগ',
-      'nav.recruiters': 'রিক্রুটারদের জন্য',
-
-      'hero.eyebrow': 'ব্যারিস্টা আরমান',
-      'hero.role': 'স্পেশালিটি কফি ব্যারিস্টা',
-      'hero.tagline': 'নিখুঁত কফি। অনন্য অভিজ্ঞতা।',
-      'hero.location': 'দোহা, কাতার',
-      'hero.exp': 'F&B-তে ৫+ বছরের অভিজ্ঞতা',
-      'hero.downloadCV': 'সিভি ডাউনলোড',
-      'hero.whatsapp': 'হোয়াটসঅ্যাপ',
-      'hero.explore': 'পোর্টফোলিও দেখুন',
-      'hero.badge': '৫+ বছর F&B',
-      'hero.scroll': 'স্ক্রল',
-
-      'about.eyebrow': 'পরিচিতি',
-      'about.title.a': 'কাপের পেছনের',
-      'about.title.b': 'কারুকাজ',
-      'about.p1': 'আমি আরমান সরোয়ার, দোহা, কাতারভিত্তিক একজন স্পেশালিটি কফি ব্যারিস্টা। কাতার ও সৌদি আরবে F&B ইন্ডাস্ট্রিতে আমার পাঁচ বছরেরও বেশি হাতে-কলমে কাজের অভিজ্ঞতা আছে।',
-      'about.p2': 'এসপ্রেসো এক্সট্র্যাকশন ও ক্যালিব্রেশন থেকে মিল্ক টেক্সচারিং, লাটে আর্ট এবং V60, Chemex ও Kalita দিয়ে ম্যানুয়াল ব্রুয়িং — সবকিছুতেই আমার মূল লক্ষ্য ধারাবাহিকতা।',
-      'about.p3': 'আতিথেয়তা, পরিষ্কার ও গোছানো বার এবং এমন গ্রাহকসেবা যা মানুষকে আবার ফিরিয়ে আনে — এসবকেই আমি পেশার অবিচ্ছেদ্য অংশ মনে করি।',
-      'about.f1.t': 'স্পেশালিটি কফি',
-      'about.f1.d': 'বিন, রেসিপি ও এক্সট্র্যাকশনে যত্নশীল মনোযোগ।',
-      'about.f2.t': 'আতিথেয়তা',
-      'about.f2.d': 'কাউন্টারে উষ্ণ, পেশাদার ও আন্তরিক সেবা।',
-      'about.f3.t': 'ধারাবাহিকতা',
-      'about.f3.d': 'প্রতিটি শিফটে, প্রতিটি কাপে একই মান।',
-      'about.facts.t': 'সংক্ষিপ্ত তথ্য',
-      'about.fact1': 'অবস্থান: দোহা, কাতার',
-      'about.fact2': 'F&B-তে ৫+ বছরের অভিজ্ঞতা',
-      'about.fact3': 'কাতার ও সৌদি আরবে কাজের অভিজ্ঞতা',
-      'about.fact4': 'বর্তমানে Blackout Specialty Coffee-তে',
-
-      'skills.eyebrow': 'দক্ষতা',
-      'skills.title.a': 'পেশাগত',
-      'skills.title.b': 'দক্ষতা',
-      'skills.sub': 'এসপ্রেসো থেকে ম্যানুয়াল ব্রুয়িং পর্যন্ত দৈনন্দিন ব্যারিস্টা কারুশিল্প।',
-
-      'skill.1.t': 'এসপ্রেসো এক্সট্র্যাকশন',
-      'skill.1.d': 'নিয়ন্ত্রিত এক্সট্র্যাকশনে ধারাবাহিক শট।',
-      'skill.2.t': 'এসপ্রেসো ক্যালিব্রেশন',
-      'skill.2.d': 'গ্রাইন্ড, ডোজ ও ইল্ড সামঞ্জস্য রেখে স্থির মান।',
-      'skill.3.t': 'লাটে আর্ট',
-      'skill.3.d': 'স্থির হাতে পরিষ্কার ও ভারসাম্যপূর্ণ প্যাটার্ন।',
-      'skill.4.t': 'মিল্ক টেক্সচারিং',
-      'skill.4.d': 'সঠিক তাপমাত্রায় সিল্কি মাইক্রোফোম।',
-      'skill.5.t': 'স্পেশালিটি কফি',
-      'skill.5.d': 'স্পেশালিটি বিন, অরিজিন ও ফ্লেভার প্রোফাইলের যত্নশীল ব্যবহার।',
-      'skill.6.t': 'V60 ব্রুয়িং',
-      'skill.6.d': 'পরিষ্কার, উজ্জ্বল কাপের জন্য ধীর, নিয়ন্ত্রিত পোর-ওভার।',
-      'skill.7.t': 'Chemex ব্রুয়িং',
-      'skill.7.d': 'ফিল্টার পেপার ও ধৈর্য ধরে পরিষ্কার ব্রু।',
-      'skill.8.t': 'Kalita ব্রুয়িং',
-      'skill.8.d': 'ফ্ল্যাট-বটম ড্রিপারে সমান, স্থির এক্সট্র্যাকশন।',
-      'skill.9.t': 'কোল্ড ব্রু',
-      'skill.9.d': 'ঠান্ডা পানিতে ধীরে তৈরি মসৃণ, নরম কফি।',
-      'skill.10.t': 'বেভারেজ প্রিপারেশন',
-      'skill.10.d': 'সঠিক রেসিপিতে কফি ও অন্যান্য পানীয় তৈরি।',
-      'skill.11.t': 'রেসিপি স্ট্যান্ডার্ডাইজেশন',
-      'skill.11.d': 'পুরো বারে একই রেসিপি, একই স্বাদ।',
-      'skill.12.t': 'কফি কোয়ালিটি কন্ট্রোল',
-      'skill.12.d': 'প্রতিটি ড্রিংক বার ছাড়ার আগে মান যাচাই।',
-      'skill.13.t': 'কাস্টমার সার্ভিস',
-      'skill.13.d': 'কাউন্টারে উষ্ণ, দ্রুত ও পেশাদার সেবা।',
-      'skill.14.t': 'ক্যাফে ওয়ার্কফ্লো',
-      'skill.14.d': 'ব্যস্ত বারেও গোছানো ও দক্ষ কাজের ধারা।',
-      'skill.15.t': 'সরঞ্জাম পরিষ্কার ও রক্ষণাবেক্ষণ',
-      'skill.15.d': 'মেশিন ও সরঞ্জাম পরিষ্কার ও ভালো অবস্থায় রাখা।',
-
-      'exp.eyebrow': 'অভিজ্ঞতা',
-      'exp.title.a': 'কর্মজীবনের',
-      'exp.title.b': 'অভিজ্ঞতা',
-      'exp.sub': 'কাতার ও সৌদি আরবে পাঁচ বছরের কফি ও F&B কাজ।',
-      'exp.1.date': 'সেপ্টেম্বর ২০২৬ – বর্তমান',
-      'exp.1.role': 'ব্যারিস্টা',
-      'exp.1.loc': 'দোহা, কাতার',
-      'exp.2.date': '২০২৬',
-      'exp.2.role': 'ব্যারিস্টা ও ট্রেনিং কোঅর্ডিনেটর',
-      'exp.2.loc': 'কাতার',
-      'exp.3.date': '২০২৫ – ২০২৬',
-      'exp.3.loc': 'কাতার',
-      'exp.4.date': '২০২২ – ২০২৫',
-      'exp.4.loc': 'কাতার',
-      'exp.5.date': '২০১৮ – ২০২২',
-      'exp.5.role': 'ব্যারিস্টা ও ক্যাশিয়ার',
-      'exp.5.loc': 'সৌদি আরব',
-
-      'pf.eyebrow': 'পোর্টফোলিও',
-      'pf.title.a': 'কফি',
-      'pf.title.b': 'পোর্টফোলিও',
-      'pf.sub': 'নির্বাচিত কাজ — লাটে আর্ট, এসপ্রেসো, মিল্ক টেক্সচারিং ও ম্যানুয়াল ব্রুয়িং।',
-      'pf.all': 'সব',
-      'pf.latte': 'লাটে আর্ট',
-      'pf.espresso': 'এসপ্রেসো',
-      'pf.milk': 'মিল্ক টেক্সচারিং',
-      'pf.manual': 'ম্যানুয়াল ব্রুয়িং',
-      'pf.photography': 'কফি ফটোগ্রাফি',
-      'pf.empty': 'এই ক্যাটাগরিতে এখনো কোনো আইটেম নেই।',
-      'pf.missing': 'মিডিয়া এখনো যোগ করা হয়নি।',
-      'pf.close': 'বন্ধ করুন',
-
-      'cert.eyebrow': 'সার্টিফিকেট',
-      'cert.title': 'সার্টিফিকেট',
-      'cert.sub': 'যাচাইকৃত পেশাগত সার্টিফিকেট।',
-
-      'rec.title': 'রিক্রুটার প্রোফাইল',
-      'rec.summary.t': 'পেশাগত সারসংক্ষেপ',
-      'rec.summary.p': 'দোহা, কাতারভিত্তিক স্পেশালিটি কফি ব্যারিস্টা; কাতার ও সৌদি আরবে ৫+ বছরের F&B অভিজ্ঞতা। এসপ্রেসো এক্সট্র্যাকশন ও ক্যালিব্রেশন, মিল্ক টেক্সচারিং, লাটে আর্ট, ম্যানুয়াল ব্রুয়িং, রেসিপি স্ট্যান্ডার্ডাইজেশন ও বেভারেজ কোয়ালিটি কন্ট্রোলে দক্ষ।',
-      'rec.exp.t': 'কর্মজীবনের অভিজ্ঞতা',
-      'rec.skills.t': 'মূল দক্ষতা',
-      'rec.langs.t': 'ভাষা',
-      'rec.lang.1': 'ইংরেজি',
-      'rec.lang.2': 'বাংলা',
-      'rec.contact.t': 'যোগাযোগ',
-      'rec.cv': 'সিভি ডাউনলোড',
-      'rec.print': 'প্রোফাইল প্রিন্ট',
-      'rec.close': 'বন্ধ করুন',
-
-      'contact.eyebrow': 'যোগাযোগ',
-      'contact.title.a': 'চলুন একসাথে',
-      'contact.title.b': 'কাজ করি',
-      'contact.sub': 'চাকরির সুযোগ ও পেশাগত সহযোগিতার জন্য দোহা, কাতারে উপলব্ধ।',
-      'contact.job': 'চাকরির সুযোগ',
-      'contact.collab': 'সহযোগিতা',
-      'contact.email': 'ইমেইল',
-      'contact.copy': 'ইমেইল কপি',
-      'contact.cv': 'সিভি ডাউনলোড',
-      'contact.wa': 'হোয়াটসঅ্যাপ',
-      'contact.loc': 'দোহা, কাতার',
-      'contact.linkedin': 'লিংকডইন',
-
-      'footer.tagline': 'নিখুঁত কফি। অনন্য অভিজ্ঞতা।',
-      'footer.rights': '© ২০২৬ আরমান সরোয়ার। সর্বস্বত্ব সংরক্ষিত।',
-
-      'toast.copied': 'ইমেইল কপি হয়েছে',
-      'toast.cvMissing': 'সিভি এখনো আপলোড করা হয়নি (cv.pdf)'
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      intro.classList.add("hide-intro");
+      setTimeout(function(){
+        if (intro && intro.parentNode) intro.remove();
+      }, 950);
     }
-  };
 
-  var lang = 'en';
-  try {
-    var saved = localStorage.getItem('ba-lang');
-    if (saved === 'bn' || saved === 'en') lang = saved;
-  } catch (e) {}
-
-  function t(key) {
-    var d = I18N[lang] || I18N.en;
-    if (typeof d[key] === 'string') return d[key];
-    return typeof I18N.en[key] === 'string' ? I18N.en[key] : '';
+    setTimeout(dismissIntro, 2000);
+    window.addEventListener("wheel", dismissIntro, { passive: true });
+    window.addEventListener("touchmove", dismissIntro, { passive: true });
+    intro.addEventListener("click", dismissIntro);
   }
 
-  function applyLang(next) {
-    lang = next;
-    doc.documentElement.lang = lang;
-    body.classList.toggle('lang-bn', lang === 'bn');
+  /* 2. MOBILE MENU */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
 
-    $$('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      var val = (I18N[lang] || {})[key];
-      if (typeof val === 'string') el.textContent = val;
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function(){
+      var isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      document.body.classList.toggle("menu-open", isOpen);
     });
 
-    $$('.lang-btn').forEach(function (b) {
-      b.textContent = lang === 'bn' ? 'EN' : 'বাংলা';
-      b.setAttribute('aria-label', lang === 'bn' ? 'Switch to English' : 'Switch to Bengali');
+    navLinks.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click", function(){
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+      });
     });
-
-    try { localStorage.setItem('ba-lang', lang); } catch (e) {}
-
-    renderGallery();
-    renderCertificates();
   }
 
-  $$('.lang-btn').forEach(function (b) {
-    on(b, 'click', function () { applyLang(lang === 'en' ? 'bn' : 'en'); });
-  });
-
-  /* ============================================================
-     NAVIGATION
-     ============================================================ */
-  var nav = $('#nav');
-  var navToggle = $('#navToggle');
-  var navLinks = $('#navLinks');
-
-  function closeMenu() {
-    if (!navLinks) return;
-    navLinks.classList.remove('open');
-    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-    body.classList.remove('menu-open');
-  }
-
-  on(navToggle, 'click', function () {
-    var open = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    body.classList.toggle('menu-open', open);
-  });
-
-  $$('.nav-link').forEach(function (a) { on(a, 'click', closeMenu); });
-
-  /* scroll state */
-  var backTop = $('#backTop');
-  var ticking = false;
+  /* 3. NAV SCROLL EFFECT & ACTIVE LINK */
+  var nav = document.getElementById("nav");
+  var sections = document.querySelectorAll("section[id]");
+  var links = document.querySelectorAll(".nav-link");
 
   function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
-      if (nav) nav.classList.toggle('scrolled', y > 20);
-      if (backTop) backTop.classList.toggle('is-show', y > 600);
-      ticking = false;
+    if (nav) {
+      nav.classList.toggle("scrolled", window.scrollY > 24);
+    }
+
+    var currentId = "";
+    var scrollPos = window.scrollY + 140;
+
+    sections.forEach(function(sec){
+      if (scrollPos >= sec.offsetTop) {
+        currentId = sec.id;
+      }
+    });
+
+    links.forEach(function(link){
+      var href = link.getAttribute("href") || "";
+      link.classList.toggle("is-active", href === "#" + currentId);
     });
   }
-  on(window, 'scroll', onScroll, { passive: true });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  on(backTop, 'click', function () {
-    if ('scrollBehavior' in doc.documentElement.style) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  });
+  /* 4. LANGUAGE SWITCH (EN / BN) */
+  var langBtn = document.getElementById("langBtn");
+  var currentLang = "en";
 
-  /* active nav link */
-  var navLinkEls = $$('.nav-link');
-  var secEls = ['home', 'about', 'skills', 'experience', 'portfolio', 'certificates', 'contact']
-    .map(function (id) { return doc.getElementById(id); })
-    .filter(Boolean);
+  if (langBtn) {
+    langBtn.addEventListener("click", function(){
+      currentLang = currentLang === "en" ? "bn" : "en";
+      document.body.classList.toggle("lang-bn", currentLang === "bn");
+      document.documentElement.lang = currentLang;
+      langBtn.textContent = currentLang === "en" ? "বাংলা" : "English";
 
-  if ('IntersectionObserver' in window && secEls.length) {
-    var navIO = new IntersectionObserver(function (entries) {
-      var best = null;
-      entries.forEach(function (en) {
-        if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) best = en;
+      document.querySelectorAll("[data-en][data-bn]").forEach(function(el){
+        el.textContent = el.getAttribute("data-" + currentLang);
       });
-      if (best && best.target && best.target.id) {
-        navLinkEls.forEach(function (a) {
-          var href = a.getAttribute('href') || '';
-          a.classList.toggle('is-active', href === '#' + best.target.id);
-        });
-      }
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: [0, 0.2, 0.5, 0.8] });
-    secEls.forEach(function (s) { navIO.observe(s); });
-  }
-
-  /* ============================================================
-     REVEAL ON SCROLL
-     ============================================================ */
-  var reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && reveals.length) {
-    var revIO = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          obs.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
-    reveals.forEach(function (el) { revIO.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
-  /* ============================================================
-     OVERLAY HELPERS
-     ============================================================ */
-  function openOverlay(el, bodyClass) {
-    if (!el) return;
-    el.hidden = false;
-    void el.offsetWidth;
-    el.classList.add('is-open');
-    body.classList.add('no-scroll');
-    if (bodyClass) body.classList.add(bodyClass);
-  }
-
-  function closeOverlay(el, bodyClass) {
-    if (!el) return;
-    el.classList.remove('is-open');
-    body.classList.remove('no-scroll');
-    if (bodyClass) body.classList.remove(bodyClass);
-    setTimeout(function () { el.hidden = true; }, 320);
-  }
-
-  /* ============================================================
-     TOAST
-     ============================================================ */
-  var toastEl = $('#toast');
-  var toastTimer = null;
-
-  function toast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
-  }
-
-  /* ============================================================
-     MEDIA HELPERS
-     ============================================================ */
-  function esc(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  var CAT_LABEL = {
-    'latte-art': 'pf.latte',
-    'espresso': 'pf.espresso',
-    'milk': 'pf.milk',
-    'manual': 'pf.manual',
-    'photography': 'pf.photography'
-  };
-
-  function poster(title, cat) {
-    var label = cat ? t(CAT_LABEL[cat] || '') : '';
-    var svg =
-      "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'>" +
-      "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
-      "<stop offset='0' stop-color='#1B1410'/><stop offset='.55' stop-color='#0B0908'/><stop offset='1' stop-color='#29231F'/>" +
-      "</linearGradient></defs>" +
-      "<rect width='800' height='500' fill='url(#g)'/>" +
-      "<rect x='22' y='22' width='756' height='456' fill='none' stroke='#C6A477' stroke-opacity='.28' stroke-width='1.5'/>" +
-      "<circle cx='400' cy='205' r='46' fill='none' stroke='#C6A477' stroke-opacity='.5' stroke-width='1.5'/>" +
-      "<text x='400' y='217' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='#C6A477'>BA</text>" +
-      "<text x='400' y='322' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='#F5EBDD'>" + esc(title) + "</text>" +
-      "<text x='400' y='358' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' letter-spacing='4' fill='#C6A477'>" + esc(label.toUpperCase()) + "</text>" +
-      "</svg>";
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg).replace(/'/g, '%27');
-  }
-
-  /* ============================================================
-     PORTFOLIO DATA  (edit this array to add your real media)
-     ============================================================ */
-  var GALLERY = [
-    { type: 'video', src: 'assets/videos/video1.mp4', fallback: 'video1.mp4', title: 'Coffee Clip 01', cat: 'latte-art' },
-    { type: 'video', src: 'assets/videos/video2.mp4', fallback: 'video2.mp4', title: 'Coffee Clip 02', cat: 'espresso' },
-    { type: 'image', src: 'assets/images/latte-art-01.jpg', title: 'Latte Art', cat: 'latte-art' },
-    { type: 'image', src: 'assets/images/espresso-01.jpg', title: 'Espresso', cat: 'espresso' },
-    { type: 'image', src: 'assets/images/milk-texturing-01.jpg', title: 'Milk Texturing', cat: 'milk' },
-    { type: 'image', src: 'assets/images/v60-brewing-01.jpg', title: 'V60 Brewing', cat: 'manual' },
-    { type: 'image', src: 'assets/images/chemex-01.jpg', title: 'Chemex Brewing', cat: 'manual' },
-    { type: 'image', src: 'assets/images/coffee-photography-01.jpg', title: 'Coffee Photography', cat: 'photography' }
-  ];
-
-  var currentFilter = 'all';
-
-  function renderGallery() {
-    var grid = $('#pfGrid');
-    if (!grid) return;
-    grid.innerHTML = '';
-
-    GALLERY.forEach(function (item, i) {
-      var card = doc.createElement('button');
-      card.type = 'button';
-      card.className = 'pf-card';
-      card.setAttribute('data-cat', item.cat);
-      card.setAttribute('data-index', String(i));
-      card.setAttribute('aria-label', item.title + ' — ' + t(CAT_LABEL[item.cat] || ''));
-
-      var media = doc.createElement('div');
-      media.className = 'pf-media';
-      media.style.backgroundImage = 'url("' + poster(item.title, item.cat) + '")';
-
-      if (item.type === 'image') {
-        var img = doc.createElement('img');
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.alt = item.title + ' — ' + t(CAT_LABEL[item.cat] || '');
-        img.src = item.src;
-        on(img, 'error', function () { img.remove(); });
-        media.appendChild(img);
-      } else {
-        var play = doc.createElement('span');
-        play.className = 'pf-play';
-        play.setAttribute('aria-hidden', 'true');
-        play.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
-        media.appendChild(play);
-      }
-
-      var info = doc.createElement('div');
-      info.className = 'pf-info';
-      info.innerHTML =
-        '<span class="pf-title">' + esc(item.title) + '</span>' +
-        '<span class="pf-cat">' + esc(t(CAT_LABEL[item.cat] || '')) + '</span>';
-
-      card.appendChild(media);
-      card.appendChild(info);
-
-      on(card, 'click', function () { openLightbox(i); });
-
-      grid.appendChild(card);
-    });
-
-    applyFilter(currentFilter);
-  }
-
-  function applyFilter(cat) {
-    currentFilter = cat;
-
-    $$('.pf-filter').forEach(function (b) {
-      var active = b.getAttribute('data-filter') === cat;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    var cards = $$('.pf-card');
-    var shown = 0;
-
-    cards.forEach(function (c) {
-      var match = cat === 'all' || c.getAttribute('data-cat') === cat;
-      c.hidden = !match;
-      if (match) {
-        shown++;
-        c.classList.remove('pop');
-        void c.offsetWidth;
-        c.classList.add('pop');
-      }
-    });
-
-    var empty = $('#pfEmpty');
-    if (empty) empty.hidden = shown > 0;
-  }
-
-  $$('.pf-filter').forEach(function (b) {
-    on(b, 'click', function () { applyFilter(b.getAttribute('data-filter')); });
-  });
-
-  /* ============================================================
-     LIGHTBOX
-     ============================================================ */
-  var lb = $('#lightbox');
-  var lbMedia = $('#lbMedia');
-  var lbTitle = $('#lbTitle');
-  var lbCat = $('#lbCat');
-  var lastFocusLb = null;
-
-  function showMedia(item) {
-    if (!lb || !lbMedia) return;
-    lbMedia.innerHTML = '';
-
-    var media;
-
-    if (item.type === 'video') {
-      media = doc.createElement('video');
-      media.controls = true;
-      media.preload = 'metadata';
-      media.playsInline = true;
-      media.setAttribute('poster', poster(item.title, item.cat));
-      media.setAttribute('aria-label', item.title);
-
-      var s1 = doc.createElement('source');
-      s1.src = item.src;
-      s1.type = 'video/mp4';
-      media.appendChild(s1);
-
-      if (item.fallback) {
-        var s2 = doc.createElement('source');
-        s2.src = item.fallback;
-        s2.type = 'video/mp4';
-        media.appendChild(s2);
-      }
-
-      on(media, 'error', function () {
-        lbMedia.innerHTML = '';
-        var ph = doc.createElement('div');
-        ph.className = 'lb-missing';
-        ph.style.backgroundImage = 'url("' + poster(item.title, item.cat) + '")';
-        ph.textContent = t('pf.missing');
-        lbMedia.appendChild(ph);
-      }, true);
-    } else {
-      media = doc.createElement('img');
-      media.alt = item.title;
-      media.src = item.src;
-
-      on(media, 'error', function () {
-        lbMedia.innerHTML = '';
-        var ph = doc.createElement('div');
-        ph.className = 'lb-missing';
-        ph.style.backgroundImage = 'url("' + poster(item.title, item.cat) + '")';
-        ph.textContent = t('pf.missing');
-        lbMedia.appendChild(ph);
-      });
-    }
-
-    lbMedia.appendChild(media);
-
-    if (lbTitle) lbTitle.textContent = item.title;
-    if (lbCat) lbCat.textContent = item.sub || t(CAT_LABEL[item.cat] || '');
-
-    lastFocusLb = doc.activeElement;
-    openOverlay(lb, 'lb-open');
-
-    var closeBtn = $('.lb-close', lb);
-    if (closeBtn) setTimeout(function () { closeBtn.focus(); }, 60);
-  }
-
-  function openLightbox(i) {
-    var item = GALLERY[i];
-    if (item) showMedia(item);
-  }
-
-  function closeLightbox() {
-    if (!lb) return;
-    var v = $('video', lbMedia);
-    if (v) { try { v.pause(); } catch (e) {} }
-    closeOverlay(lb, 'lb-open');
-    setTimeout(function () { if (lbMedia) lbMedia.innerHTML = ''; }, 320);
-    if (lastFocusLb) { try { lastFocusLb.focus(); } catch (e) {} }
-  }
-
-  $$('[data-lb-close]').forEach(function (b) { on(b, 'click', closeLightbox); });
-
-  /* ============================================================
-     CERTIFICATES  (add real items only)
-     ============================================================ */
-  var CERTIFICATES = [
-    /* Example:
-    {
-      title: 'Food Handler Certificate',
-      org: 'Issuing organisation',
-      date: '2025',
-      src: 'assets/certificates/food-handler.jpg'
-    }
-    */
-  ];
-
-  function renderCertificates() {
-    var sec = $('#certificates');
-    var navLink = $('#navCert');
-    var grid = $('#certGrid');
-
-    if (!CERTIFICATES.length) {
-      if (sec) sec.hidden = true;
-      if (navLink) navLink.hidden = true;
-      return;
-    }
-
-    if (sec) sec.hidden = false;
-    if (navLink) navLink.hidden = false;
-    if (!grid) return;
-
-    grid.innerHTML = '';
-
-    CERTIFICATES.forEach(function (c) {
-      var card = doc.createElement('button');
-      card.type = 'button';
-      card.className = 'cert-card';
-
-      var thumb = doc.createElement('span');
-      thumb.className = 'cert-thumb';
-      thumb.style.backgroundImage = 'url("' + poster(c.title, '') + '")';
-
-      if (c.src) {
-        var img = doc.createElement('img');
-        img.loading = 'lazy';
-        img.alt = c.title;
-        img.src = c.src;
-        on(img, 'error', function () { img.remove(); });
-        thumb.appendChild(img);
-      }
-
-      var info = doc.createElement('span');
-      info.className = 'cert-info';
-      info.innerHTML =
-        '<span class="cert-title">' + esc(c.title) + '</span>' +
-        '<span class="cert-org">' + esc(c.org || '') + '</span>' +
-        '<span class="cert-date">' + esc(c.date || '') + '</span>';
-
-      card.appendChild(thumb);
-      card.appendChild(info);
-
-      on(card, 'click', function () {
-        showMedia({
-          type: 'image',
-          src: c.src,
-          title: c.title,
-          sub: (c.org || '') + (c.date ? ' · ' + c.date : '')
-        });
-      });
-
-      grid.appendChild(card);
     });
   }
 
-  /* ============================================================
-     RECRUITER MODAL
-     ============================================================ */
-  var recruiter = $('#recruiter');
-  var lastFocusRec = null;
-
-  function openRecruiter() {
-    lastFocusRec = doc.activeElement;
-    openOverlay(recruiter, 'rec-open');
-    var c = $('.rec-close', recruiter);
-    if (c) setTimeout(function () { c.focus(); }, 60);
+  /* 5. FOOTER YEAR */
+  var yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
   }
-
-  function closeRecruiter() {
-    closeOverlay(recruiter, 'rec-open');
-    if (lastFocusRec) { try { lastFocusRec.focus(); } catch (e) {} }
-  }
-
-  $$('[data-rec-open]').forEach(function (b) { on(b, 'click', openRecruiter); });
-  $$('[data-rec-close]').forEach(function (b) { on(b, 'click', closeRecruiter); });
-
-  on($('#printBtn'), 'click', function () { window.print(); });
-
-  /* ============================================================
-     CV DOWNLOAD
-     ============================================================ */
-  $$('[data-cv-link]').forEach(function (a) {
-    on(a, 'click', function (e) {
-      if (location.protocol === 'file:') return;
-      e.preventDefault();
-
-      if (!window.fetch) { location.href = CONFIG.cvPath; return; }
-
-      fetch(CONFIG.cvPath, { method: 'HEAD', cache: 'no-store' })
-        .then(function (res) {
-          if (res && res.ok) {
-            var tmp = doc.createElement('a');
-            tmp.href = CONFIG.cvPath;
-            tmp.setAttribute('download', 'Arman-Sarwar-CV.pdf');
-            doc.body.appendChild(tmp);
-            tmp.click();
-            tmp.remove();
-          } else {
-            toast(t('toast.cvMissing'));
-          }
-        })
-        .catch(function () { location.href = CONFIG.cvPath; });
-    });
-  });
-
-  /* ============================================================
-     COPY EMAIL
-     ============================================================ */
-  on($('#copyEmail'), 'click', function () {
-    var mail = CONFIG.email;
-
-    function ok() { toast(t('toast.copied')); }
-
-    function fallback() {
-      try {
-        var ta = doc.createElement('textarea');
-        ta.value = mail;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.opacity = '0';
-        doc.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, mail.length);
-        var done = doc.execCommand('copy');
-        ta.remove();
-        if (done) ok(); else toast(mail);
-      } catch (err) {
-        toast(mail);
-      }
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(mail).then(ok).catch(fallback);
-    } else {
-      fallback();
-    }
-  });
-
-  /* ============================================================
-     LINKEDIN (only when configured)
-     ============================================================ */
-  (function () {
-    var li = $('#liLink');
-    if (!li) return;
-    if (CONFIG.linkedin) {
-      li.hidden = false;
-      li.href = CONFIG.linkedin;
-    } else {
-      li.hidden = true;
-    }
-  })();
-
-  /* ============================================================
-     ESCAPE KEY
-     ============================================================ */
-  on(doc, 'keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    closeMenu();
-    if (lb && lb.classList.contains('is-open')) closeLightbox();
-    if (recruiter && recruiter.classList.contains('is-open')) closeRecruiter();
-  });
-
-  /* ============================================================
-     INIT
-     ============================================================ */
-  applyLang(lang);
-  onScroll();
-
 })();
 </script>
+
 </body>
 </html>
-<style>
-@media (max-width:1023px){
-  .nav.scrolled{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .nav-toggle{position:relative;z-index:890}
-}
-</style>

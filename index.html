@@ -16,12 +16,13 @@
 <meta property="og:title" content="Arman Sarwar — Specialty Coffee Barista | Doha, Qatar">
 <meta property="og:description" content="5+ years of specialty coffee craft in Qatar & Saudi Arabia. Espresso extraction, latte art & slow-bar brewing.">
 <meta property="og:url" content="https://4rman2024.github.io/Barista_Arman.com/">
-<meta property="og:image" content="https://4rman2024.github.io/Barista_Arman.com/photo.jpg">
+<meta property="og:image" content="https://4rman2024.github.io/Barista_Arman.com/images/assets/latte-1.jpg">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/assets/latte-1.jpg">
 
 <script type="application/ld+json">
 {
@@ -54,7 +55,6 @@
   --muted-2:rgba(246,239,228,.45);
   --line:rgba(200,165,112,.18);
   --line-2:rgba(200,165,112,.38);
-  --amber:rgba(196,108,42,.35);
   --font-d:'Cormorant Garamond',Georgia,serif;
   --font-b:'Inter',system-ui,-apple-system,sans-serif;
   --ease:cubic-bezier(.22,.7,.28,1);
@@ -101,7 +101,7 @@ ul{list-style:none}
 }
 .lnt-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.58;filter:brightness(.76) contrast(1.12);
+  opacity:.62;filter:brightness(.78) contrast(1.12);
   animation:lntBloom 4.5s ease-out forwards;
 }
 @keyframes lntBloom{from{transform:scale(1.09)}to{transform:scale(1)}}
@@ -242,9 +242,9 @@ ul{list-style:none}
 /* ===== ABOUT ===== */
 .about-grid{display:grid;gap:32px;align-items:start}
 @media(min-width:900px){.about-grid{grid-template-columns:1.45fr 1fr;gap:48px}}
-.about-media-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-bottom:22px}
+.about-media-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-bottom:22px}
 .about-media-grid img{
-  width:100%;height:165px;object-fit:cover;border-radius:8px;
+  width:100%;height:170px;object-fit:cover;border-radius:8px;
   border:1px solid var(--line);filter:brightness(.9);
 }
 .about-text p{color:var(--muted);font-size:.97rem;line-height:1.9;margin-bottom:15px}
@@ -325,15 +325,14 @@ ul{list-style:none}
 <body>
 
 <!-- ============================================================
-     2-SECOND LATTE ART INTRO (Uses Horse/Pegasus Latte Art)
+     2-SECOND LATTE ART INTRO
      ============================================================ -->
 <div id="latte-intro" class="latte-intro">
   <div class="lnt-glow"></div>
   <div class="lnt-brand">✦ Barista Arman</div>
   <div class="lnt-card">
     <div class="lnt-top"><span>Arman Sarwar · Doha</span><span>POUR / 01</span></div>
-    <img src="images/horse-latte.jpg" alt="Signature etched latte art by Arman Sarwar" class="lnt-img"
-         onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-3.jpg';">
+    <img src="images/assets/latte-1.jpg" alt="Signature latte art by Arman Sarwar" class="lnt-img">
     <div class="lnt-text">
       <h1>It only blooms once,<br>and only in the crema.</h1>
       <p>Specialty coffee barista in Doha — precision, warmth, and silence in every pour.</p>
@@ -402,8 +401,8 @@ ul{list-style:none}
       <div class="portrait-wrap">
         <div class="portrait">
           <div class="portrait-inner">
-            <img src="images/arman-pouring.jpg" alt="Arman Sarwar pouring latte art in black apron"
-                 onerror="this.onerror=null;this.src='photo.jpg';">
+            <img src="photo.jpg" alt="Arman Sarwar — Specialty Coffee Barista"
+                 onerror="this.onerror=null;this.src='images/assets/latte-13.jpg';">
           </div>
           <span class="portrait-badge">Barista Arman</span>
         </div>
@@ -425,10 +424,8 @@ ul{list-style:none}
     <div class="about-grid">
       <div class="about-text">
         <div class="about-media-grid">
-          <img src="images/ethiopia-rosetta.jpg" alt="Ethiopia Kooz Alqahwa with rosetta latte art"
-               onerror="this.onerror=null;this.src='assets/images/assets/latte-1.jpg';">
-          <img src="images/swan-slowbar.jpg" alt="Slow bar pour over and latte art"
-               onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-4.jpg';">
+          <img src="images/assets/latte-2.jpg" alt="Ethiopia Kooz Alqahwa with latte art" loading="lazy">
+          <img src="images/assets/latte-3.jpg" alt="Slow bar pour over and latte art" loading="lazy">
         </div>
 
         <p data-en="I am Arman Sarwar — a specialty coffee barista based in Doha, Qatar with over 5 years of hands-on F&B experience across Qatar and Saudi Arabia. From dialing in espresso shots on La Marzocco to pouring free-pour rosettas and etched art, I treat every cup as a small canvas." data-bn="আমি আরমান সারওয়ার — কাতারের দোহায় অবস্থানরত একজন স্পেশালিটি কফি বারিস্তা, যার কাতার ও সৌদি আরবে ৫ বছরের বেশি F&B অভিজ্ঞতা রয়েছে। La Marzocco-তে এসপ্রেসো ক্যালিব্রেশন থেকে শুরু করে ফ্রি-পোর রোজেটা ও এচড লাটে আর্ট—প্রতিটি কাপকে আমি ক্যানভাস হিসেবে দেখি।">
@@ -437,7 +434,7 @@ ul{list-style:none}
         <p data-en="Currently working at Blackout Specialty Coffee, I focus on recipe standardization, quality control, café workflow, and mentoring baristas to maintain consistency during peak hours." data-bn="বর্তমানে Blackout Specialty Coffee-তে কর্মরত অবস্থায় আমি রেসিপি স্ট্যান্ডার্ডাইজেশন, কোয়ালিটি কন্ট্রোল, ক্যাফে ওয়ার্কফ্লো এবং পিক আওয়ারে ধারাবাহিকতা বজায় রাখতে নতুন বারিস্তাদের গাইড করি।">
           Currently working at Blackout Specialty Coffee, I focus on recipe standardization, quality control, café workflow, and mentoring baristas to maintain consistency during peak hours.
         </p>
-        <p data-en="Whether it is an Ethiopian single-origin pour-over, a classic rosetta, a layered tulip, or detailed horse and feather etching, my goal is always precision, warmth, and hospitality in every serve." data-bn="ইথিওপিয়ান সিঙ্গেল-অরিজিন পোর-ওভার, ক্লাসিক রোজেটা, টিউলিপ কিংবা ঘোড়া ও ফেদার এচিং—সব ক্ষেত্রেই আমার লক্ষ্য নিখুঁততা, উষ্ণতা এবং আন্তরিক আতিথেয়তা।">
+        <p data-en="Whether it is an Ethiopian single-origin pour-over, a classic rosetta, a layered tulip, or detailed horse and feather etching, my goal is always precision, warmth, and hospitality in every serve." data-bn="ইথিওপিয়ান সিঙ্গেল-অরিজিন পোর-ওভার, ক্লাসিক রোজেটা, টিউলিপ কিংবা ঘোড়া ও ফেদার এচিং—সব ক্ষেত্রেই আমার লক্ষ্য নিখুঁততা, উষ্ণতা এবং আন্তরিক আতিথেয়তা।">
           Whether it is an Ethiopian single-origin pour-over, a classic rosetta, a layered tulip, or detailed horse and feather etching, my goal is always precision, warmth, and hospitality in every serve.
         </p>
       </div>
@@ -458,7 +455,7 @@ ul{list-style:none}
 </section>
 
 <!-- ============================================================
-     SKILLS (6 Cards × 6 Different Photos)
+     SKILLS (6 Cards × Different Photos)
      ============================================================ -->
 <section class="section section--alt" id="skills">
   <div class="wrap">
@@ -469,8 +466,7 @@ ul{list-style:none}
 
     <div class="skills-grid">
       <article class="skill-card">
-        <img src="images/horse-latte.jpg" alt="Etched horse latte art"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-3.jpg';">
+        <img src="images/assets/latte-4.jpg" alt="Etched latte art" loading="lazy">
         <div class="skill-body">
           <h3 data-en="Free-Pour & Etched Latte Art" data-bn="ফ্রি-পোর ও এচড লাটে আর্ট">Free-Pour & Etched Latte Art</h3>
           <p data-en="Rosettas, multi-layer tulips, swans, and custom etching (horses, dragons, feathers)." data-bn="রোজেটা, টিউলিপ, সোয়ান এবং কাস্টম এচিং (ঘোড়া, ড্রাগন, ফেদার)।">Rosettas, multi-layer tulips, swans, and custom etching (horses, dragons, feathers).</p>
@@ -478,8 +474,7 @@ ul{list-style:none}
       </article>
 
       <article class="skill-card">
-        <img src="images/red-logo-rosetta.jpg" alt="Classic rosetta in front of La Marzocco"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-5.jpg';">
+        <img src="images/assets/latte-5.jpg" alt="Classic rosetta in front of La Marzocco" loading="lazy">
         <div class="skill-body">
           <h3 data-en="Espresso Extraction & Calibration" data-bn="এসপ্রেসো এক্সট্রাকশন ও ক্যালিব্রেশন">Espresso Extraction & Calibration</h3>
           <p data-en="Daily dial-in for dose, grind size, yield, pressure, and extraction time." data-bn="প্রতিদিন ডোজ, গ্রাইন্ড সাইজ, ইল্ড ও এক্সট্রাকশন টাইম ক্যালিব্রেশন।">Daily dial-in for dose, grind size, yield, pressure, and extraction time.</p>
@@ -487,8 +482,7 @@ ul{list-style:none}
       </article>
 
       <article class="skill-card">
-        <img src="images/dark-glass-rosetta.jpg" alt="Glass rosetta latte on dark wood"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-6.jpg';">
+        <img src="images/assets/latte-6.jpg" alt="Glass rosetta latte on dark wood" loading="lazy">
         <div class="skill-body">
           <h3 data-en="Milk Texturing & Microfoam" data-bn="মিল্ক টেক্সচারিং ও মাইক্রোফোম">Milk Texturing & Microfoam</h3>
           <p data-en="Silky, glossy microfoam with sweet texture for crisp art and velvety taste." data-bn="গ্লসি ও মিষ্টি মাইক্রোফোম, ঝকঝকে আর্ট ও ভেলভেটি স্বাদের জন্য।">Silky, glossy microfoam with sweet texture for crisp art and velvety taste.</p>
@@ -496,8 +490,7 @@ ul{list-style:none}
       </article>
 
       <article class="skill-card">
-        <img src="images/swan-slowbar.jpg" alt="Slow bar Chemex and V60 setup"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-4.jpg';">
+        <img src="images/assets/latte-3.jpg" alt="Slow bar Chemex and V60 setup" loading="lazy">
         <div class="skill-body">
           <h3 data-en="Manual Brewing (V60 / Chemex / Kalita)" data-bn="ম্যানুয়াল ব্রুয়িং (V60 / Chemex / Kalita)">Manual Brewing (V60 / Chemex / Kalita)</h3>
           <p data-en="Controlled bloom, pulse pours, and clean single-origin flavor clarity." data-bn="নিয়ন্ত্রিত ব্লুম, পালস পোর ও পরিচ্ছন্ন সিঙ্গেল-অরিজিন ফ্লেভার।">Controlled bloom, pulse pours, and clean single-origin flavor clarity.</p>
@@ -505,8 +498,7 @@ ul{list-style:none}
       </article>
 
       <article class="skill-card">
-        <img src="images/ethiopia-rosetta.jpg" alt="Ethiopia Kooz Alqahwa beans and latte"
-             onerror="this.onerror=null;this.src='assets/images/assets/latte-1.jpg';">
+        <img src="images/assets/latte-7.jpg" alt="Cold brew and signature drinks" loading="lazy">
         <div class="skill-body">
           <h3 data-en="Cold Brew & Signature Drinks" data-bn="কোল্ড ব্রু ও সিগনেচার ড্রিংকস">Cold Brew & Signature Drinks</h3>
           <p data-en="Balanced cold brew ratios, iced espresso drinks, and café signatures." data-bn="ব্যালান্সড কোল্ড ব্রু রেশিও, আইসড এসপ্রেসো ও সিগনেচার ড্রিংকস।">Balanced cold brew ratios, iced espresso drinks, and café signatures.</p>
@@ -514,8 +506,7 @@ ul{list-style:none}
       </article>
 
       <article class="skill-card">
-        <img src="images/feather-latte.jpg" alt="Feather latte art in white cup"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-8.jpg';">
+        <img src="images/assets/latte-8.jpg" alt="Quality control and bar workflow" loading="lazy">
         <div class="skill-body">
           <h3 data-en="Quality Control & Bar Workflow" data-bn="কোয়ালিটি কন্ট্রোল ও বার ওয়ার্কফ্লো">Quality Control & Bar Workflow</h3>
           <p data-en="La Marzocco maintenance, cleaning routines, recipe standardization, and fast service." data-bn="La Marzocco মেইনটেন্যান্স, ক্লিনিং রুটিন, রেসিপি স্ট্যান্ডার্ডাইজেশন ও দ্রুত সার্ভিস।">La Marzocco maintenance, cleaning routines, recipe standardization, and fast service.</p>
@@ -559,7 +550,7 @@ ul{list-style:none}
 </section>
 
 <!-- ============================================================
-     PORTFOLIO (8 Unique Uploaded Photos + Lightbox)
+     PORTFOLIO (All latte-8 to latte-13 + extras)
      ============================================================ -->
 <section class="section section--alt" id="portfolio">
   <div class="wrap">
@@ -570,75 +561,67 @@ ul{list-style:none}
     </div>
 
     <div class="pf-grid" id="pfGrid">
-      <figure class="pf-card" data-cap="Pegasus Horse Etching — La Marzocco">
-        <img src="images/horse-latte.jpg" alt="Pegasus horse etched latte art"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-3.jpg';">
+      <figure class="pf-card" data-cap="Signature Latte Art — Barista Arman">
+        <img src="images/assets/latte-8.jpg" alt="Signature latte art" loading="lazy">
         <figcaption class="pf-meta">
-          <div class="pf-title">Pegasus in Crema</div>
-          <div class="pf-tag">Etched Latte Art · La Marzocco</div>
+          <div class="pf-title">Signature Pour</div>
+          <div class="pf-tag">Free Pour · Doha</div>
         </figcaption>
       </figure>
 
-      <figure class="pf-card" data-cap="Ethiopia Kooz Alqahwa — Leaf Rosetta">
-        <img src="images/ethiopia-rosetta.jpg" alt="Ethiopia Kooz Alqahwa latte art"
-             onerror="this.onerror=null;this.src='assets/images/assets/latte-1.jpg';">
+      <figure class="pf-card" data-cap="Ethiopia Kooz Alqahwa — Latte Art">
+        <img src="images/assets/latte-9.jpg" alt="Ethiopia latte art" loading="lazy">
         <figcaption class="pf-meta">
-          <div class="pf-title">Ethiopian Rosetta</div>
+          <div class="pf-title">Ethiopian Pour</div>
           <div class="pf-tag">Kooz Alqahwa · Ethiopia</div>
         </figcaption>
       </figure>
 
-      <figure class="pf-card" data-cap="The Feather Pour — Classic Cup & Saucer">
-        <img src="images/feather-latte.jpg" alt="Feather latte art"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-8.jpg';">
+      <figure class="pf-card" data-cap="Layered Rosetta — La Marzocco">
+        <img src="images/assets/latte-10.jpg" alt="La Marzocco rosetta" loading="lazy">
         <figcaption class="pf-meta">
-          <div class="pf-title">The Feather Pour</div>
-          <div class="pf-tag">Free Pour · Crema Contrast</div>
+          <div class="pf-title">La Marzocco Rosetta</div>
+          <div class="pf-tag">Espresso & Velvet Milk</div>
         </figcaption>
       </figure>
 
-      <figure class="pf-card" data-cap="Moody Counter Rosetta — Glass Tumbler">
-        <img src="images/dark-glass-rosetta.jpg" alt="Glass rosetta latte on wood"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-6.jpg';">
+      <figure class="pf-card" data-cap="Glass Cortado Rosetta — Moody Bar">
+        <img src="images/assets/latte-11.jpg" alt="Glass rosetta" loading="lazy">
         <figcaption class="pf-meta">
-          <div class="pf-title">Moody Counter Rosetta</div>
-          <div class="pf-tag">Glass Cortado · Wood Bar</div>
+          <div class="pf-title">Glass Counter Rosetta</div>
+          <div class="pf-tag">Cortado · Wood Bar</div>
         </figcaption>
       </figure>
 
-      <figure class="pf-card" data-cap="Neon Dragon — Etched Latte Art">
-        <img src="images/teal-dragon.jpg" alt="Dragon etched latte art"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-7.jpg';">
+      <figure class="pf-card" data-cap="Etched Art — Crema Contrast">
+        <img src="images/assets/latte-12.jpg" alt="Etched latte art" loading="lazy">
         <figcaption class="pf-meta">
-          <div class="pf-title">Neon Dragon</div>
-          <div class="pf-tag">Advanced Etching · Cyan Grade</div>
+          <div class="pf-title">Crema Etching</div>
+          <div class="pf-tag">Advanced Free Pour</div>
         </figcaption>
       </figure>
 
-      <figure class="pf-card" data-cap="Swan at the Slow Bar — Chemex & Pour-Over">
-        <img src="images/swan-slowbar.jpg" alt="Swan latte by slow bar carafes"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-4.jpg';">
-        <figcaption class="pf-meta">
-          <div class="pf-title">Swan at the Slow Bar</div>
-          <div class="pf-tag">Pour-Over & Latte</div>
-        </figcaption>
-      </figure>
-
-      <figure class="pf-card" data-cap="Classic La Marzocco Rosetta">
-        <img src="images/red-logo-rosetta.jpg" alt="Rosetta in front of red La Marzocco logo"
-             onerror="this.onerror=null;this.src='assets/images/assets/assets/latte-5.jpg';">
-        <figcaption class="pf-meta">
-          <div class="pf-title">Classic La Marzocco</div>
-          <div class="pf-tag">Signature Hot Latte</div>
-        </figcaption>
-      </figure>
-
-      <figure class="pf-card" data-cap="Arman Sarwar — Crafting Coffee">
-        <img src="images/arman-pouring.jpg" alt="Arman Sarwar pouring latte art"
-             onerror="this.onerror=null;this.src='photo.jpg';">
+      <figure class="pf-card" data-cap="Barista Arman — Crafting Coffee">
+        <img src="images/assets/latte-13.jpg" alt="Barista Arman pouring" loading="lazy">
         <figcaption class="pf-meta">
           <div class="pf-title">The Craftsman</div>
           <div class="pf-tag">Doha, Qatar · Behind the Bar</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card" data-cap="Slow Bar — Chemex & Pour Over">
+        <img src="images/assets/latte-3.jpg" alt="Slow bar brewing" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Slow Bar Ritual</div>
+          <div class="pf-tag">Chemex · V60 · Kalita</div>
+        </figcaption>
+      </figure>
+
+      <figure class="pf-card" data-cap="Classic Feather / Rosetta Cup">
+        <img src="images/assets/latte-2.jpg" alt="Classic latte art cup" loading="lazy">
+        <figcaption class="pf-meta">
+          <div class="pf-title">Classic Cup</div>
+          <div class="pf-tag">Daily Specialty Pour</div>
         </figcaption>
       </figure>
     </div>
